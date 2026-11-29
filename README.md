@@ -1,6 +1,6 @@
 # Elm Laboratoriyası
 
-Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 6 fənn, 8 simulyator, əlçatanlıq paneli, Google ilə giriş.
+Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 6 fənn, 9 simulyator, əlçatanlıq paneli, Google ilə giriş.
 Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Google girişi, Realtime), Vercel (yayım).
 
 ## Fayllar
@@ -9,7 +9,7 @@ Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Goo
 |---|---|
 | `index.html` + `js/home.js` | Ana səhifə: məqsəd, 3 addım, axtarış, filtrlər, sıralama, canlı “Ən çox açılanlar” |
 | `sim.html` + `js/sim-page.js` | Simulyator səhifəsi: sadə rejim, seçilmişlər, şəkil, link, tam ekran, bələdçi, tapşırıqlar, mini-test |
-| `js/sims/*.js` | 8 simulyator: ohm, atis, ph, bitki, ekosistem, kesrler, fesiller, robot |
+| `js/sims/*.js` | 9 simulyator: ohm, atis, ph, bitki, qics, ekosistem, kesrler, fesiller, robot |
 | `js/sim-kit.js` | Simulyatorlar üçün ortaq alətlər (kətan, sürgü, düymə, sözlü təsvir) |
 | `js/data.js` | Bütün məzmun: fənlər, simulyatorların mətnləri, tapşırıqlar, test sualları, inklüziv bələdçi |
 | `js/elcatanliq.js` | Əlçatanlıq paneli: şrift, kontrast, qaranlıq rejim, disleksiya, sadə rejim, bələdçi, sakit rejim, səsli oxuma |
