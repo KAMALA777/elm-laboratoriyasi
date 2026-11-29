@@ -1,0 +1,54 @@
+# Elm Laboratoriyası
+
+Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 6 fənn, 8 simulyator, əlçatanlıq paneli, Google ilə giriş.
+Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Google girişi, Realtime), Vercel (yayım).
+
+## Fayllar
+
+| Fayl | Nə edir |
+|---|---|
+| `index.html` + `js/home.js` | Ana səhifə: məqsəd, 3 addım, axtarış, filtrlər, sıralama, canlı “Ən çox açılanlar” |
+| `sim.html` + `js/sim-page.js` | Simulyator səhifəsi: sadə rejim, seçilmişlər, şəkil, link, tam ekran, bələdçi, tapşırıqlar, mini-test |
+| `js/sims/*.js` | 8 simulyator: ohm, atis, ph, bitki, ekosistem, kesrler, fesiller, robot |
+| `js/sim-kit.js` | Simulyatorlar üçün ortaq alətlər (kətan, sürgü, düymə, sözlü təsvir) |
+| `js/data.js` | Bütün məzmun: fənlər, simulyatorların mətnləri, tapşırıqlar, test sualları, inklüziv bələdçi |
+| `js/elcatanliq.js` | Əlçatanlıq paneli: şrift, kontrast, qaranlıq rejim, disleksiya, sadə rejim, bələdçi, sakit rejim, səsli oxuma |
+| `js/layout.js` | Menyu, giriş düyməsi, yol göstəricisi, altlıq, bildirişlər, “Mən kiməm?” sualı |
+| `js/db.js` | Supabase ilə bütün əlaqə |
+| `js/config.js` | Supabase URL və **anon public** açar (yalnız bunlar!) |
+| `inkluziv.html`, `vereq.html`, `hesab.html`, `haqqimizda.html`, `admin.html` | Digər səhifələr |
+| `supabase/schema.sql` | Bazanın sxemi |
+
+## Kompüterdə yoxlamaq
+
+```
+npx serve
+```
+Sonra brauzerdə `http://localhost:3000` açın. `config.js` boş olsa da sayt işləyir, yalnız giriş və sayğac “baza qoşulmayıb” göstərir.
+
+## Supabase və Google girişi
+
+1. supabase.com → layihəniz → **SQL Editor** → `supabase/schema.sql` faylını yapışdırıb **Run** edin. (İstəsəniz `supabase/elave-netice-silme.sql`-i də işə salın, “Tarixçəni təmizlə” düyməsi üçün.)
+2. Google Cloud-da OAuth client (Web application) yaradın. **Authorized redirect URI:** `https://<SUPABASE-LAYIHE>.supabase.co/auth/v1/callback`.
+3. Supabase → **Authentication → Providers → Google**: Client ID və Client Secret yazın. Secret yalnız Supabase panelində qalır, koda yazılmır.
+4. Supabase → **Authentication → URL Configuration**:
+   - Site URL: `https://<sizin-sayt>.vercel.app`
+   - Redirect URLs: `https://<sizin-sayt>.vercel.app/**` və `http://localhost:3000/**`
+5. `js/config.js` faylına **Project URL** və **anon public** açarı yazın (Project Settings → API).
+6. Admin olmaq üçün SQL Editor-də: `insert into public.admins (user_id) select id from auth.users where email = 'sizin@gmail.com';`
+
+> `service_role` açarını və Google Client Secret-i heç vaxt heç bir fayla yazmayın.
+
+## Vercel-də yayım
+
+1. Layihəni GitHub reposuna yükləyin.
+2. vercel.com → **Add New… → Project** → reponu seçin.
+3. Framework Preset **Other**, Build Command **boş**, Output Directory **boş** → **Deploy**.
+4. Alınan ünvanı Supabase-in **URL Configuration** bölməsinə əlavə edin (yuxarıda 4-cü addım).
+5. Sonrakı dəyişikliklər: `git push` → Vercel avtomatik yeniləyir.
+
+## Bazanın işləməsini göstərmək
+
+1. İki cihazda ana səhifəni açın. Birində simulyatoru açın: digərində “Ən çox açılanlar” sayğacı canlı artır.
+2. Google ilə daxil olun, mini-testi həll edin: nəticə “Hesabım”da görünür.
+3. Böyük şrift seçin, çıxıb yenidən daxil olun: ayar yadda qalıb.

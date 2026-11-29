@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İş vərəqləri · Elm Laboratoriyası</title>
+<meta name="description" content="Hər simulyator üçün çapa hazır iş vərəqi.">
+<meta name="theme-color" content="#1F6FEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231F6FEB'/%3E%3Cpath d='M19 11h10M21 11v9l-8 13a4 4 0 0 0 3.4 6h15.2a4 4 0 0 0 3.4-6l-8-13v-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/elcatanliq.js"></script>
+</head>
+<body data-sehife="inkluziv">
+<div id="yol"></div>
+<main id="esas" tabindex="-1">
+<div class="konteyner cap-gizle" style="padding-top:18px">
+  <h1>🖨 İş vərəqləri</h1>
+  <p style="color:var(--zeif)">Vərəqi seçin, sonra “Çap et” düyməsini basın. PDF lazımdırsa, çap pəncərəsində “PDF kimi saxla” seçin.</p>
+  <div class="blok" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+    <label class="secim"><span>Simulyator</span><select id="vereq-sec"></select></label>
+    <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="cavab-acar" style="width:22px;height:22px"> Cavab açarını əlavə et (müəllim üçün)</label>
+    <button type="button" class="btn" id="cap-et">🖨 Çap et</button>
+  </div>
+</div>
+<div id="vereqler"></div>
+</main>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db.js"></script>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/vereq.js"></script>
+</body>
+</html>

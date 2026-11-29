@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnklüziv təhsil · Elm Laboratoriyası</title>
+<meta name="description" content="Hər uşaq üçün əlçatan elm: sadələşdirilmiş simulyatorlar, ehtiyaca görə bələdçi, müəllim və valideyn bələdçisi, iş vərəqləri.">
+<meta name="theme-color" content="#1F6FEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231F6FEB'/%3E%3Cpath d='M19 11h10M21 11v9l-8 13a4 4 0 0 0 3.4 6h15.2a4 4 0 0 0 3.4-6l-8-13v-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/elcatanliq.js"></script>
+</head>
+<body data-sehife="inkluziv">
+<div id="yol"></div>
+<main id="esas" tabindex="-1">
+<section class="hero" style="padding-bottom:32px">
+  <div class="konteyner">
+    <span class="ust-yazi">♿ Hər uşaq üçün elm</span>
+    <h1>İnklüziv təhsil</h1>
+    <div class="blok" style="max-width:820px">
+      <p data-oxu style="font-size:1.08rem">İnklüziv təhsil o deməkdir ki, bütün uşaqlar birlikdə və bərabər öyrənir. Hər uşağın öz sürəti və öz yolu var. Bəzi uşaqlar daha böyük yazı, bəziləri səs, bəziləri isə sakit mühit istəyir. Bu bölmədə hər ehtiyac üçün uyğun ayarı və simulyatoru tapa bilərsiniz.</p>
+      <div class="dugme-qrup">
+        <button type="button" class="btn" id="elc-panel-ac">♿ Əlçatanlıq ayarlarını aç</button>
+        <a class="btn ikinci" href="#sade">🧸 Sadə simulyatorlar</a>
+        <a class="btn ikinci" href="#ehtiyac">🧭 Ehtiyaca görə bələdçi</a>
+        <a class="btn ikinci" href="#beledci">🧑‍🏫 Müəllim və valideyn üçün</a>
+        <a class="btn ikinci" href="vereq.html">🖨 İş vərəqləri</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="konteyner bolme" id="sade" aria-labelledby="sade-bas">
+  <div class="bolme-bas"><div><h2 id="sade-bas">🧸 Sadələşdirilmiş simulyatorlar</h2><p data-oxu>Az düymə, böyük şəkillər və qısa izah. Kartı seçin, simulyator sadə rejimdə açılacaq.</p></div></div>
+  <div class="sebeke" id="sade-sebeke" style="grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))"></div>
+</section>
+
+<section class="konteyner bolme" id="ehtiyac" aria-labelledby="eht-bas">
+  <div class="bolme-bas"><div><h2 id="eht-bas">🧭 Ehtiyaca görə bələdçi</h2><p>Hansı ayarı açım? Hansı simulyator daha uyğundur?</p></div></div>
+  <div class="sebeke" id="ehtiyac-sebeke"></div>
+</section>
+
+<section class="konteyner bolme" id="beledci" aria-labelledby="bel-bas">
+  <div class="bolme-bas"><div><h2 id="bel-bas">🧑‍🏫 Müəllim və valideyn üçün bələdçi</h2><p>Hər simulyator üçün “5 addımda necə istifadə edim” kartı.</p></div></div>
+  <div id="addim-siyahi"></div>
+  <div class="blok qeyd" style="margin-top:18px">
+    <b>Ümumi məsləhətlər</b>
+    <ul style="margin:.5em 0 0">
+      <li data-oxu>Əvvəlcə sadə rejimdə başlayın, uşaq hazır olanda normal rejimə keçin.</li>
+      <li data-oxu>Bir dəfəyə bir tapşırıq verin və uğuru tərifləyin.</li>
+      <li data-oxu>Uşaqdan “Sən necə düşünürsən, nə olacaq?” deyə soruşun, sonra birlikdə yoxlayın.</li>
+      <li data-oxu>Səs, işıq və animasiya uşağı narahat edirsə, sakit rejimi açın.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="konteyner bolme" aria-labelledby="vereq-bas">
+  <div class="blok inkl-banner">
+    <span class="boyuk-ikon" aria-hidden="true">🖨</span>
+    <div><h2 id="vereq-bas" style="margin-bottom:.3em">Çap üçün iş vərəqləri</h2><p style="margin:0" data-oxu>Hər simulyator üçün bir səhifəlik şəkilli iş vərəqi. Çap edin və ya “PDF kimi saxla” seçin.</p></div>
+    <a class="btn" href="vereq.html">İş vərəqlərinə bax</a>
+  </div>
+</section>
+</main>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db.js"></script>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/inkluziv.js"></script>
+</body>
+</html>

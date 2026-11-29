@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elm Laboratoriyası · İnteraktiv virtual laboratoriya</title>
+<meta name="description" content="Fizika, kimya, biologiya, riyaziyyat, coğrafiya və informatika üzrə pulsuz interaktiv simulyatorlar. Şagird, müəllim və valideynlər üçün, inklüziv və əlçatan.">
+<meta name="theme-color" content="#1F6FEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231F6FEB'/%3E%3Cpath d='M19 11h10M21 11v9l-8 13a4 4 0 0 0 3.4 6h15.2a4 4 0 0 0 3.4-6l-8-13v-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/elcatanliq.js"></script>
+</head>
+<body data-sehife="ana">
+<div id="yol"></div>
+<main id="esas" tabindex="-1">
+<section class="hero">
+  <div class="konteyner hero-izgara">
+    <div>
+      <span class="ust-yazi">🔬 Pulsuz · Qeydiyyatsız · İnklüziv</span>
+      <h1>Elmi kitabdan oxuma, <span>özün sına!</span></h1>
+      <p class="meqsed" data-oxu>Saytımız bütün siniflərin şagirdlərinə, müəllimlərə və valideynlərə fizika, kimya, biologiya, riyaziyyat, coğrafiya və informatika anlayışlarını interaktiv virtual laboratoriyada sınaqdan keçirərək öyrənməyə kömək edir.</p>
+      <div class="hero-dugmeler">
+        <a class="btn boyuk" href="#simulyatorlar">Simulyatorlara bax</a>
+        <a class="btn boyuk ikinci" href="inkluziv.html">♿ İnklüziv təhsil</a>
+      </div>
+      <div class="kim-ucun" aria-label="Kimin üçündür">
+        <span>🎒 Şagirdlər (1–11)</span><span>🧑‍🏫 Müəllimlər</span><span>👪 Valideynlər</span><span>🤝 Xüsusi pedaqoqlar</span>
+      </div>
+    </div>
+    <div class="hero-sekil" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="hq1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F6FEB"/><stop offset="1" stop-color="#7048E8"/></linearGradient>
+          <linearGradient id="hq2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff0c4"/><stop offset="1" stop-color="#2B8A3E"/></linearGradient>
+          <radialGradient id="hq3"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffc828" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="170" fill="url(#hq1)" opacity=".12"/>
+        <circle cx="200" cy="200" r="130" fill="none" stroke="url(#hq1)" stroke-width="2" stroke-dasharray="6 10" opacity=".6"/>
+        <g class="hero-orbit"><circle cx="330" cy="200" r="14" fill="#0B7285"/><circle cx="70" cy="200" r="9" fill="#D9480F"/></g>
+        <circle cx="300" cy="90" r="46" fill="url(#hq3)"/><circle cx="300" cy="90" r="20" fill="#ffc828"/>
+        <path d="M170 90h60M180 90v60l-50 82a22 22 0 0 0 19 33h102a22 22 0 0 0 19-33l-50-82v-60" fill="#fff" stroke="#1B2336" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M147 222h106l20 33a12 12 0 0 1-10 18H137a12 12 0 0 1-10-18z" fill="url(#hq2)"/>
+        <circle cx="180" cy="245" r="8" fill="#fff" opacity=".85"/><circle cx="210" cy="232" r="5" fill="#fff" opacity=".85"/><circle cx="228" cy="252" r="6" fill="#fff" opacity=".85"/>
+        <g transform="translate(92 300)"><rect width="64" height="44" rx="10" fill="#2F6FDE"/><path d="M14 30l12-14 10 9 14-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g transform="translate(262 300)"><rect width="56" height="56" rx="14" fill="#5C5F66"/><circle cx="20" cy="24" r="5" fill="#fff"/><circle cx="36" cy="24" r="5" fill="#fff"/><rect x="16" y="36" width="24" height="5" rx="2.5" fill="#ffd43b"/></g>
+        <g transform="translate(64 96)"><circle r="26" fill="#7048E8"/><path d="M-12 0h24M0-12v24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="konteyner">
+    <ol class="addimlar" aria-label="Haradan başlamalı: 3 addım" style="list-style:none;padding:0">
+      <li class="addim"><span class="nom" aria-hidden="true">1</span><div><b>Mövzunu tap</b><span>Axtarışa söz yaz və ya sinfi, fənni seç.</span></div></li>
+      <li class="addim"><span class="nom" aria-hidden="true">2</span><div><b>Təcrübə apar</b><span>Sürgüləri çək, düymələri bas, nəticəni müşahidə et.</span></div></li>
+      <li class="addim"><span class="nom" aria-hidden="true">3</span><div><b>Özünü yoxla</b><span>3 suallıq mini-testi həll et. Daxil olsan, nəticən saxlanılır.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="konteyner bolme" id="simulyatorlar" aria-labelledby="sim-bas" style="padding-top:28px">
+  <div class="bolme-bas">
+    <div><h2 id="sim-bas">Simulyatorlar</h2><p>6 fənn, 8 interaktiv laboratoriya. Hamısı girişsiz açılır.</p></div>
+  </div>
+  <div class="axtaris-panel">
+    <div class="axtaris" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label for="axtar" class="gizli">Simulyator axtar</label>
+      <input id="axtar" type="search" autocomplete="off" placeholder="Axtar: cərəyan, pH, kəsr, robot…" aria-describedby="netice-say">
+    </div>
+    <div class="filtr-satir">
+      <div class="filtr-qrup" id="filtr-seviyye" role="group" aria-label="Sinif səviyyəsi"><b>Sinif:</b></div>
+      <div class="filtr-qrup" id="filtr-fenn" role="group" aria-label="Fənn"><b>Fənn:</b></div>
+      <div class="filtr-qrup" id="filtr-sade"></div>
+      <label class="siralama"><span>Sırala:</span>
+        <select id="sirala">
+          <option value="populyar">Ən populyar</option>
+          <option value="ad">Ad (A–Z)</option>
+          <option value="sinif">Sinif səviyyəsi</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <p class="netice-say" id="netice-say" role="status" aria-live="polite"></p>
+  <div class="sebeke" id="sebeke"></div>
+</section>
+
+<section class="konteyner bolme" aria-labelledby="pop-bas">
+  <div class="populyar">
+    <div class="blok">
+      <div class="bolme-bas" style="margin-bottom:12px">
+        <h2 id="pop-bas" style="margin:0">🔥 Ən çox açılanlar</h2>
+        <span id="canli-nisan"></span>
+      </div>
+      <ol class="top-siyahi" id="top-siyahi"></ol>
+      <p id="pop-qeyd" class="bos-veziyyet" hidden></p>
+    </div>
+    <div class="blok inkl-banner">
+      <span class="boyuk-ikon" aria-hidden="true">♿</span>
+      <div>
+        <h2 style="margin-bottom:.3em">İnklüziv təhsil</h2>
+        <p style="margin:0" data-oxu>Hər uşaq elmi öz yolu ilə öyrənə bilər. Sadə rejim, səsli oxuma, böyük şrift, sakit rejim və valideyn bələdçisi bir yerdə.</p>
+      </div>
+      <a class="btn" href="inkluziv.html">Bölməyə keç</a>
+    </div>
+  </div>
+</section>
+</main>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db.js"></script>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
