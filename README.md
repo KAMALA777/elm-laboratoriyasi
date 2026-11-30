@@ -51,4 +51,4 @@ Sonra brauzerdə `http://localhost:3000` açın. `config.js` boş olsa da sayt i
 
 1. İki cihazda ana səhifəni açın. Birində simulyatoru açın: digərində “Ən çox açılanlar” sayğacı canlı artır.
 2. Google ilə daxil olun, mini-testi həll edin: nəticə “Hesabım”da görünür.
-3. Böyük şrift seçin, çıxıb yenidən daxil olun: ayar yadda qalıb. yenileme
+3. Böyük şrift seçin, çıxıb yenidən daxil olun: ayar yadda qalıb.

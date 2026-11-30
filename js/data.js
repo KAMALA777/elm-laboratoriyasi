@@ -1,4 +1,4 @@
-// Bu fayl saytın bütün məzmununu saxlayır: fənlər, sinif səviyyələri, 8 simulyatorun mətnləri, tapşırıqları və test sualları.
+// Bu fayl saytın bütün məzmununu saxlayır: fənlər, sinif səviyyələri, simulyatorların mətnləri, tapşırıqları və test sualları.
 // Məzmunu dəyişmək üçün yalnız bu faylı redaktə etmək kifayətdir.
 
 window.FENNLER = {
@@ -156,6 +156,40 @@ window.SIMULYATORLAR = [
       "Normal rejimdə işığı söndürün və nəticəni müzakirə edin.",
       "Böyümə qrafikinə baxıb “hansı gün daha çox böyüdü?” sualını verin.",
       "Evdə iki lobya toxumu əkib biri işıqda, biri qaranlıqda müşahidə edin."
+    ]
+  },
+  {
+    id: "qics",
+    ad: "HİV və QİÇS: immun sistem",
+    fenn: "biologiya",
+    seviyye: ["orta", "yuxari"],
+    sinif: "9–11-ci sinif",
+    ikon: "🦠",
+    qisa: "HİV-in qoruyucu CD4 hüceyrələrinə təsirini və müalicənin (ART) necə kömək etdiyini illər üzrə izlə.",
+    acar: ["hiv", "qiçs", "qics", "spid", "aids", "virus", "immun", "immunitet", "cd4", "limfosit", "müalicə", "art", "infeksiya", "qan", "xəstəlik", "sağlamlıq"],
+    meqsed: "HİV-in immun sistemin CD4 hüceyrələrini necə azaltdığını, QİÇS mərhələsinin nə olduğunu və müalicənin virusu necə nəzarətdə saxladığını anlamaq.",
+    tapsiriq: [
+      "Müalicəsiz vaxtı başlat. CD4 sayı neçənci ildə 200-dən aşağı düşür?",
+      "Sıfırla və 2-ci ildə müalicəyə başla. Virus yükü və CD4 sayı necə dəyişdi?",
+      "Müalicəni 8-ci ildə başlat və erkən başlamaqla müqayisə et. Niyə erkən diaqnoz vacibdir?"
+    ],
+    test: [
+      { s: "HİV əsasən hansı hüceyrələri hədəf alır?", v: ["Eritrositləri", "CD4 T-limfositləri", "Sinir hüceyrələrini", "Trombositləri"], d: 1, i: "HİV immun sistemin “komandiri” olan CD4 T-limfositlərinə daxil olur və onları məhv edir." },
+      { s: "CD4 sayı 1 mm³ qanda neçədən aşağı düşəndə QİÇS mərhələsi hesab olunur?", v: ["1000", "500", "200", "50"], d: 2, i: "Sağlam insanda CD4 sayı təxminən 500–1500-dür. 200-dən aşağı olanda QİÇS mərhələsi deyilir." },
+      { s: "HİV hansı yolla KEÇMİR?", v: ["Qan vasitəsilə", "Qucaqlaşma və eyni qabdan istifadə ilə", "Qorunmasız cinsi əlaqə ilə", "Müalicə olunmayan anadan körpəyə"], d: 1, i: "Gündəlik təmas (qucaqlaşma, əl sıxma, qab, hovuz) HİV ötürmür. Ona görə HİV ilə yaşayan insanlardan uzaq durmaq lazım deyil." }
+    ],
+    sade: "Bədənimizdə qoruyucu hüceyrələr var. Virus onları azaldır, dərman isə virusu saxlayır və qoruyucular yenidən çoxalır.",
+    ipucu: [
+      { k: 0, t: "“Vaxtı başlat” düyməsini bas və mavi CD4 xəttinə bax." },
+      { k: 1, t: "Bir neçə ildən sonra “Müalicəyə (ART) başla” düyməsini bas. Virus xəttinə nə oldu?" },
+      { k: 2, t: "“+1 il” düyməsi ilə vaxtı addım-addım irəli apar və rəqəmləri yaz." }
+    ],
+    addimlar: [
+      "Əvvəlcə immun sistemin bədəni necə qoruduğunu sadə dillə izah edin.",
+      "Simulyatoru müalicəsiz başladın, CD4 xəttinin necə endiyini müzakirə edin.",
+      "Sıfırlayıb erkən müalicə ilə təkrarlayın və iki qrafiki müqayisə edin.",
+      "“Bilmək vacibdir” blokunu birlikdə oxuyun: HİV necə keçir, necə keçmir.",
+      "Mini-testi həll edin və HİV ilə yaşayan insanlara hörmət mövzusunu müzakirə edin."
     ]
   },
   {

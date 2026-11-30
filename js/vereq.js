@@ -3,7 +3,7 @@
   yolGosterici([["index.html", "Ana səhifə"], ["inkluziv.html", "İnklüziv təhsil"], [null, "İş vərəqləri"]]);
   var params = new URLSearchParams(location.search);
   var sec = document.getElementById("vereq-sec"), yer = document.getElementById("vereqler"), cavab = document.getElementById("cavab-acar");
-  sec.appendChild(el("option", { value: "", text: "Hamısı (8 vərəq)" }));
+  sec.appendChild(el("option", { value: "", text: "Hamısı (" + SIMULYATORLAR.length + " vərəq)" }));
   SIMULYATORLAR.forEach(function (s) { sec.appendChild(el("option", { value: s.id, text: s.ikon + " " + s.ad })); });
   sec.value = simTap(params.get("id")) ? params.get("id") : "";
 
@@ -16,7 +16,8 @@
     ekosistem: ["Vaxt (ay)", "Dovşan sayı", "Tülkü sayı"],
     kesrler: ["Birinci kəsr", "İşarə (>, <, =)", "İkinci kəsr"],
     fesiller: ["Ay", "Günün uzunluğu (saat)", "Fəsil"],
-    robot: ["Səviyyə", "Proqramım", "Neçə blok?"]
+    robot: ["Səviyyə", "Proqramım", "Neçə blok?"],
+    qics: ["İl", "CD4 sayı", "Müalicə var / yox"]
   };
 
   function vereq(s) {
