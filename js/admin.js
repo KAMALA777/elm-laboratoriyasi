@@ -6,7 +6,7 @@
   function yox(metn) { yer.textContent = ""; yer.appendChild(el("div", { class: "blok bos-veziyyet" }, [el("p", { style: "font-size:2.4rem;margin:0", text: "🚫" }), el("p", { text: metn })])); }
 
   document.addEventListener("elm:istifadeci", async function (e) {
-    if (!DB.hazir) return yox("Baza hələ qoşulmayıb.");
+    if (!DB.hazir) return yox(DB.qosulmaMesaji());
     if (!e.detail) return yox("Bu səhifəyə giriş yoxdur. Əvvəlcə Google ilə daxil olun.");
     if (!(await DB.adminmi())) return yox("Bu səhifəyə giriş yoxdur.");
     var s = await DB.adminStat();

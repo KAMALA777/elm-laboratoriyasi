@@ -138,7 +138,7 @@
     var qeyd = document.getElementById("pop-qeyd");
     if (!b) {
       qeyd.hidden = false;
-      qeyd.textContent = DB.hazir ? "Sayğacı yükləmək alınmadı. Simulyatorlar yenə də işləyir." : "Baza hələ qoşulmayıb. Sayğac baza qoşulduqdan sonra görünəcək, simulyatorlar indi də işləyir.";
+      qeyd.textContent = DB.hazir ? "Sayğacı yükləmək alınmadı. Simulyatorlar yenə də işləyir." : DB.qosulmaMesaji();
       document.getElementById("top-siyahi").hidden = true;
       return;
     }
@@ -153,6 +153,9 @@
     if (c) document.getElementById("canli-nisan").appendChild(el("span", { class: "canli", text: "Canlı" }));
   }
 
+  // Simulyator sayını avtomatik yazır (yeni simulyator əlavə olunanda HTML-i dəyişmək lazım deyil)
+  var sayP = document.querySelector("#simulyatorlar .bolme-bas p");
+  if (sayP) sayP.textContent = Object.keys(FENNLER).length + " fənn, " + SIMULYATORLAR.length + " interaktiv laboratoriya. Hamısı girişsiz açılır.";
   filtrleriQur(); cek(); bazaYukle();
   if (location.hash === "#simulyatorlar" && (v.fenn || v.q)) setTimeout(function () { document.getElementById("simulyatorlar").scrollIntoView(); }, 50);
 })();

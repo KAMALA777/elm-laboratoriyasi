@@ -11,8 +11,19 @@
 
   var cariIstifadeci = null; // yaddaşda saxlanılan cari istifadəçi
 
+  // Baza niyə qoşulmayıb? "config": config.js boşdur; "kitabxana": Supabase kitabxanası internetdən yüklənmədi
+  // (məsələn, məktəb şəbəkəsi CDN-i bağlayıb). Bu iki halda istifadəçiyə fərqli mesaj göstərilir.
+  var sebeb = client ? null : (!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY) ? "config" : "kitabxana");
+  function qosulmaMesaji() {
+    return sebeb === "kitabxana"
+      ? "Bazaya qoşulmaq alınmadı: internet bağlantısını yoxlayın və ya başqa şəbəkədən cəhd edin. Simulyatorlar yenə də işləyir."
+      : "Baza hələ qoşulmayıb. Simulyatorlar yenə də işləyir.";
+  }
+
   var DB = {
     hazir: !!client,
+    sebeb: sebeb,
+    qosulmaMesaji: qosulmaMesaji,
     client: client,
 
     // Cari istifadəçini qaytarır (daxil olmayıbsa null)
@@ -28,7 +39,7 @@
 
     // "Google ilə daxil ol": istifadəçi Google səhifəsinə gedir və eyni səhifəyə qayıdır
     googleIleDaxil: async function () {
-      if (!client) { window.toast && toast("Baza hələ qoşulmayıb. Giriş üçün js/config.js faylını doldurmaq lazımdır.", "xeta"); return; }
+      if (!client) { window.toast && toast(qosulmaMesaji(), "xeta"); return; }
       sessionStorage.setItem("elm_giris_gozle", "1");
       var r = await client.auth.signInWithOAuth({
         provider: "google",

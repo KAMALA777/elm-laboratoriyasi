@@ -114,7 +114,7 @@ window.SIMULYATORLAR = [
     ipucu: [
       { k: 0, t: "Siyahıdan bir maddə seç, məsələn limon şirəsi." },
       { k: 1, t: "“Su əlavə et” düyməsini bas və pH göstəricisinə bax." },
-      { k: 2, t: "Stəkanı boşaltmaq üçün “Sıfırla” düyməsini bas və başqa maddəni yoxla." }
+      { k: 2, t: "“Stəkanı təzələ” düyməsini bas: stəkan su əlavə etməzdən əvvəlki halına qayıdır. Sonra başqa maddəni yoxla." }
     ],
     addimlar: [
       "Şagirdlərə 3 məhsul göstərin: limon, su, sabun. “Hansı turşudur?” deyə soruşun.",
@@ -250,7 +250,7 @@ window.SIMULYATORLAR = [
     ipucu: [
       { k: 0, t: "Birinci kəsrin məxrəcini seç: fiqur neçə hissəyə bölünsün?" },
       { k: 1, t: "Birinci kəsrin surətini seç: neçə hissə rənglənsin?" },
-      { k: 4, t: "İndi ikinci kəsri qur və müqayisə işarəsinə bax." }
+      { k: 2, t: "İndi ikinci kəsri qur və müqayisə işarəsinə bax." }
     ],
     addimlar: [
       "Real alma və ya kağız dairəni yarıya bölərək başlayın.",

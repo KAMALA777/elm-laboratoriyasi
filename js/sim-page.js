@@ -129,7 +129,8 @@
     var cb = el("input", { type: "checkbox", id: "tap" + i, "aria-label": (i + 1) + "-ci tapşırığı bitirdim" });
     cb.checked = !!tapVez[i];
     cb.addEventListener("change", function () { tapVez[i] = cb.checked; localStorage.setItem(tapAcar, JSON.stringify(tapVez)); if (cb.checked) toast("Afərin! " + (i + 1) + "-ci tapşırıq bitdi."); });
-    ol.appendChild(el("li", null, [el("span", { "data-oxu": "", text: t }), cb]));
+    // Qutucuq 44×44 px-lik etiketin içindədir ki, barmaqla rahat basılsın
+    ol.appendChild(el("li", null, [el("span", { "data-oxu": "", text: t }), el("label", { class: "tap-qutu" }, [cb])]));
   });
   sol2.appendChild(ol);
   melumat.appendChild(sol2);
@@ -209,8 +210,12 @@
   var secilmisdir = false;
   function secYenile() { secBtn.setAttribute("aria-pressed", secilmisdir ? "true" : "false"); secBtn.textContent = secilmisdir ? "★ Seçilmişlərdədir" : "☆ Seçilmişlərə əlavə et"; }
   secBtn.addEventListener("click", async function () {
-    if (!DB.hazir) { toast("Baza hələ qoşulmayıb. Seçilmişlər giriş tələb edir.", "xeta"); return; }
-    if (!DB.cari()) { toast("Seçilmişləri saxlamaq üçün Google ilə daxil olun."); DB.googleIleDaxil(); return; }
+    if (!DB.hazir) { toast(DB.qosulmaMesaji(), "xeta"); return; }
+    if (!DB.cari()) {
+      // Xəbərdarlıqsız başqa səhifəyə keçməsin: əvvəlcə soruşuruq
+      if (window.confirm("Seçilmişləri saxlamaq üçün Google ilə daxil olmaq lazımdır. İndi daxil olaq?")) DB.googleIleDaxil();
+      return;
+    }
     var ok = await DB.secilmisDeyis(sim.id, !secilmisdir);
     if (ok) { secilmisdir = !secilmisdir; secYenile(); toast(secilmisdir ? "Seçilmişlərə əlavə olundu." : "Seçilmişlərdən çıxarıldı.", "ugur"); }
     else toast("Alınmadı, yenidən cəhd edin.", "xeta");

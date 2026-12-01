@@ -18,6 +18,8 @@ Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Goo
 | `js/config.js` | Supabase URL və **anon public** açar (yalnız bunlar!) |
 | `inkluziv.html`, `vereq.html`, `hesab.html`, `haqqimizda.html`, `admin.html` | Digər səhifələr |
 | `supabase/schema.sql` | Bazanın sxemi |
+| `supabase/qoruma-yenilemesi.sql` | Sayğac və test balı üçün əlavə qorunma |
+| `vercel.json` | Təhlükəsizlik başlıqları (CSP və s.). Yeni xarici skript və ya şəkil ünvanı əlavə etsəniz, buraya da yazın |
 
 ## Kompüterdə yoxlamaq
 
@@ -28,7 +30,7 @@ Sonra brauzerdə `http://localhost:3000` açın. `config.js` boş olsa da sayt i
 
 ## Supabase və Google girişi
 
-1. supabase.com → layihəniz → **SQL Editor** → `supabase/schema.sql` faylını yapışdırıb **Run** edin. (İstəsəniz `supabase/elave-netice-silme.sql`-i də işə salın, “Tarixçəni təmizlə” düyməsi üçün.)
+1. supabase.com → layihəniz → **SQL Editor** → `supabase/schema.sql` faylını yapışdırıb **Run** edin. (İstəsəniz `supabase/elave-netice-silme.sql`-i də işə salın, “Tarixçəni təmizlə” düyməsi üçün.) Sonra `supabase/qoruma-yenilemesi.sql`-i də işə salın: sayğacı və test ballarını saxtalaşdırmaqdan qoruyur. Yeni simulyator əlavə edəndə onun id-sini bu fayldakı siyahıya da yazın.
 2. Google Cloud-da OAuth client (Web application) yaradın. **Authorized redirect URI:** `https://<SUPABASE-LAYIHE>.supabase.co/auth/v1/callback`.
 3. Supabase → **Authentication → Providers → Google**: Client ID və Client Secret yazın. Secret yalnız Supabase panelində qalır, koda yazılmır.
 4. Supabase → **Authentication → URL Configuration**:

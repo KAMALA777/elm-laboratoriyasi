@@ -14,7 +14,7 @@
     b.appendChild(el("h2", { text: "Google ilə daxil olun" }));
     b.appendChild(el("p", { "data-oxu": "", text: "Saytın hamısı girişsiz işləyir. Daxil olsanız, seçilmiş simulyatorlarınız, test nəticələriniz və əlçatanlıq ayarlarınız bütün cihazlarınızda saxlanılır." }));
     if (!DB.hazir) {
-      b.appendChild(el("p", { class: "qeyd xeberdar", text: "Baza hələ qoşulmayıb. Sayt sahibi js/config.js faylına Supabase məlumatlarını yazdıqdan sonra giriş işləyəcək." }));
+      b.appendChild(el("p", { class: "qeyd xeberdar", text: DB.qosulmaMesaji() }));
     } else {
       var g = el("button", { type: "button", class: "btn btn-google boyuk" });
       g.innerHTML = GOOGLE_IKON + "<span>Google ilə daxil ol</span>";
