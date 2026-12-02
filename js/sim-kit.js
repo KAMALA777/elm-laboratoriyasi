@@ -126,7 +126,8 @@ window.KIT = (function () {
       },
 
       // Səslə demək (səsli oxuma ayarından asılı olmayaraq, məs. robotun sadə rejimi)
-      de: function (metn) { if (window.ELC) ELC.oxu(metn, null); },
+      // Sakit rejimdə avtomatik səs çıxmır (mətn yenə də ekranda yazılır)
+      de: function (metn) { if (window.ELC && !ELC.ayar().calm_mode) ELC.oxu(metn, null); },
 
       // Animasiya dövrü: addim(dt) hər kadrda çağırılır; sakit rejimdə sürət yarıya enir
       dovr: function (addim) {

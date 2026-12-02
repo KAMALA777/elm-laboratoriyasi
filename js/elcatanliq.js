@@ -39,6 +39,14 @@
     }
   }
 
+  // Bir neçə ayarı birdən dəyişir (məs. inklüziv bölmədəki "Bu ayarları aç" düyməsi): {font_scale: 150, high_contrast: true}
+  function toplu(deyisiklik) {
+    Object.keys(deyisiklik).forEach(function (k) { ayar[k] = deyisiklik[k]; });
+    var acarlar = Object.keys(deyisiklik);
+    deyis(acarlar[0], deyisiklik[acarlar[0]]); // yaddaşa yazır, tətbiq edir, bazaya göndərir
+    document.dispatchEvent(new CustomEvent("elm:ayar", { detail: { acar: "hamisi" } }));
+  }
+
   // ---- Səsli oxuma (Web Speech API) ----
   var sesler = [];
   var trXeberdarliq = false;
@@ -198,6 +206,7 @@
   window.ELC = {
     ayar: function () { return ayar; },
     deyis: deyis,
+    toplu: toplu,
     oxu: oxu,
     oxuTara: oxuTara,
     sakitmi: function () { return !!ayar.calm_mode || !!(cihazSakit && cihazSakit.matches); },

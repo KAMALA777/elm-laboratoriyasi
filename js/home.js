@@ -156,6 +156,33 @@
   // Simulyator sayını avtomatik yazır (yeni simulyator əlavə olunanda HTML-i dəyişmək lazım deyil)
   var sayP = document.querySelector("#simulyatorlar .bolme-bas p");
   if (sayP) sayP.textContent = Object.keys(FENNLER).length + " fənn, " + SIMULYATORLAR.length + " interaktiv laboratoriya. Hamısı girişsiz açılır.";
-  filtrleriQur(); cek(); bazaYukle();
+  // ---- Müəllimlərin hazırladığı (admin təsdiqli) simulyatorlar ----
+  async function muellimSimleri() {
+    var seb = document.getElementById("muellim-sebeke"), qeyd = document.getElementById("muellim-qeyd");
+    var list = await DB.paylasilanSimler();
+    if (!list || !list.length) {
+      qeyd.hidden = false;
+      qeyd.textContent = !DB.hazir ? DB.qosulmaMesaji() : list ? "Hələ paylaşılmış müəllim simulyatoru yoxdur." : "Müəllim simulyatorlarını yükləmək alınmadı.";
+      return;
+    }
+    list.forEach(function (t) {
+      var f = FENNLER[t.fenn] || { ad: t.fenn, ikon: "", reng: "var(--esas)" };
+      var a = el("article", { class: "sim-kart" });
+      a.style.setProperty("--fc", f.reng);
+      a.appendChild(el("div", { class: "ust" }, [el("span", { class: "ikon", "aria-hidden": "true", text: t.ikon }), el("span", { class: "sade-nisan", text: "🧑‍🏫 Müəllimdən" })]));
+      var ic = el("div", { class: "ic" });
+      ic.appendChild(el("h3", null, [el("a", { href: "tsim.html?id=" + t.id, text: t.ad })]));
+      ic.appendChild(el("p", { text: t.qisa }));
+      ic.appendChild(el("div", { class: "etiketler" }, [
+        el("span", { class: "etiket fenn", text: f.ikon + " " + f.ad }),
+        el("span", { class: "etiket boz", text: "🎓 " + ((SEVIYYELER[t.seviyye] || {}).ad || "") }),
+        el("span", { class: "etiket boz", text: (Array.isArray(t.addimlar) ? t.addimlar.length : 0) + " addım" })
+      ]));
+      a.appendChild(ic);
+      seb.appendChild(a);
+    });
+  }
+
+  filtrleriQur(); cek(); bazaYukle(); muellimSimleri();
   if (location.hash === "#simulyatorlar" && (v.fenn || v.q)) setTimeout(function () { document.getElementById("simulyatorlar").scrollIntoView(); }, 50);
 })();

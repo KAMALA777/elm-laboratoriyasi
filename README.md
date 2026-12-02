@@ -16,9 +16,15 @@ Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Goo
 | `js/layout.js` | Menyu, giriş düyməsi, yol göstəricisi, altlıq, bildirişlər, “Mən kiməm?” sualı |
 | `js/db.js` | Supabase ilə bütün əlaqə |
 | `js/config.js` | Supabase URL və **anon public** açar (yalnız bunlar!) |
+| `autizm.html` + `js/autizm.js` + `js/autizm-data.js` | Autizm spektri üçün 4 xüsusi simulyator: addım-addım, “İndi / Sonra” lövhəsi, istəyə bağlı səs, fasilə, ulduz |
+| `muellim.html` + `js/muellim.js` | Müəllim studiyası: təsdiq istəmək, simulyator hazırlamaq, mənbə əlavə etmək, admin yoxlamasına göndərmək |
+| `tsim.html` + `js/tsim.js` | Müəllimin hazırladığı simulyatoru oynatmaq (yalnız admin təsdiqindən sonra hamıya açıqdır) |
+| `js/addim-sim.js` | Addım-addım simulyator mühərriki (autizm və müəllim simulyatorları üçün ortaq) |
+| `js/menbeler.js` | Mənbələr: PDF, şəkil, video, YouTube, TRIMS və e-dərslik linki, mətn; yoxlama və göstərmə |
 | `inkluziv.html`, `vereq.html`, `hesab.html`, `haqqimizda.html`, `admin.html` | Digər səhifələr |
 | `supabase/schema.sql` | Bazanın sxemi |
 | `supabase/qoruma-yenilemesi.sql` | Sayğac və test balı üçün əlavə qorunma |
+| `supabase/muellim-simulyatorlari.sql` | Müəllim müraciətləri, müəllim simulyatorları, admin təsdiqi və “menbeler” fayl qovluğu (Storage) |
 | `vercel.json` | Təhlükəsizlik başlıqları (CSP və s.). Yeni xarici skript və ya şəkil ünvanı əlavə etsəniz, buraya da yazın |
 
 ## Kompüterdə yoxlamaq
@@ -38,6 +44,14 @@ Sonra brauzerdə `http://localhost:3000` açın. `config.js` boş olsa da sayt i
    - Redirect URLs: `https://<sizin-sayt>.vercel.app/**` və `http://localhost:3000/**`
 5. `js/config.js` faylına **Project URL** və **anon public** açarı yazın (Project Settings → API).
 6. Admin olmaq üçün SQL Editor-də: `insert into public.admins (user_id) select id from auth.users where email = 'sizin@gmail.com';`
+7. Müəllim simulyatorları üçün `supabase/muellim-simulyatorlari.sql`-i ən sonda işə salın (təkrar işə salmaq təhlükəsizdir). O, “menbeler” adlı **gizli** Storage qovluğunu da özü yaradır.
+
+### Müəllim necə simulyator hazırlayır?
+
+1. Müəllim Google ilə daxil olur, “Hesabım”da rolunu **Müəllim** seçir.
+2. “Müəllim studiyası” (`muellim.html`) səhifəsində **“📨 Müəllim kimi təsdiq istə”** düyməsini basır.
+3. Admin `admin.html`-də müraciəti təsdiqləyir. Şagird simulyator hazırlaya bilməz: bu qayda bazada (RLS) qorunur, yalnız düymədə yox.
+4. Müəllim simulyatoru və mənbələri hazırlayıb **“Paylaşmağa göndər”** basır. Admin yoxlayıb təsdiqləyir və ya səbəb yazıb geri qaytarır. Təsdiqə qədər simulyatoru və yüklənmiş faylları yalnız müəllim özü və admin görür.
 
 > `service_role` açarını və Google Client Secret-i heç vaxt heç bir fayla yazmayın.
 

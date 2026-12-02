@@ -50,7 +50,7 @@
     ROLLAR.forEach(function (r) {
       var b = el("button", { type: "button", class: "btn ikinci kicik", "aria-pressed": p.role === r[0] ? "true" : "false", text: r[1], onclick: async function () {
         var ok = await DB.profilYenile({ role: r[0] });
-        if (ok) { p.role = r[0]; rq.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); toast("Rol yadda saxlandı.", "ugur"); }
+        if (ok) { p.role = r[0]; rq.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); toast("Rol yadda saxlandı.", "ugur"); goster(user); }
         else toast("Saxlamaq alınmadı.", "xeta");
       } });
       rq.appendChild(b);
@@ -75,6 +75,18 @@
     ab.appendChild(el("p", { style: "color:var(--zeif)", text: "Ayarlarınız hesabınızda saxlanılır və başqa cihazda daxil olanda avtomatik açılır." }));
     ab.appendChild(el("button", { type: "button", class: "btn", text: "Ayarları dəyiş", onclick: function () { ELC.panelAc(); } }));
     sol.appendChild(ab);
+
+    // Müəllim studiyası: yalnız "Müəllim" rolunu seçənlərə və təsdiqlənmiş müəllimlərə görünür (şagirdə yox)
+    var muellim = await DB.muellimmi();
+    if (muellim || p.role === "muellim") {
+      sol.appendChild(el("section", { class: "blok", "aria-labelledby": "studiya-bas" }, [
+        el("h2", { id: "studiya-bas", text: "🧑‍🏫 Müəllim studiyası" }),
+        el("p", { style: "color:var(--zeif)", text: muellim
+          ? "Addım-addım simulyator hazırlayın. Admin icazə verəndən sonra hamı görəcək."
+          : "Simulyator hazırlamaq üçün müəllim olduğunuzu admin təsdiqləməlidir. Studiyada müraciət edə bilərsiniz." }),
+        el("a", { class: "btn", href: "muellim.html", text: muellim ? "Studiyanı aç" : "Müraciət et" })
+      ]));
+    }
 
     // Admin keçidi
     if (await DB.adminmi()) sol.appendChild(el("div", { class: "blok" }, [el("a", { class: "btn ikinci", href: "admin.html", text: "📊 Admin statistikası" })]));

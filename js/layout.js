@@ -43,6 +43,7 @@
     ["index.html", "Ana səhifə", "ana"],
     ["index.html#simulyatorlar", "Simulyatorlar", "sim"],
     ["inkluziv.html", "İnklüziv təhsil", "inkluziv"],
+    ["muellim.html", "Simulyator hazırla", "muellim"],
     ["hesab.html", "Hesabım", "hesab"],
     ["haqqimizda.html", "Haqqımızda", "haqqimizda"]
   ];

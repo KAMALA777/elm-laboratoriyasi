@@ -149,11 +149,101 @@
       return !r.error;
     },
 
+    // ---- Müəllim simulyatorları (supabase/muellim-simulyatorlari.sql lazımdır) ----
+    // Müəllim icazəsi: null (müraciət yoxdur) | "gozleyir" | "tesdiq" | "redd"
+    muellimMuracieti: async function () {
+      if (!client || !cariIstifadeci) return null;
+      var r = await client.from("muellim_muraciet").select("status").eq("user_id", cariIstifadeci.id).maybeSingle();
+      return r.error || !r.data ? null : r.data.status;
+    },
+    muellimMuracietEt: async function () {
+      if (!client || !cariIstifadeci) return false;
+      var r = await client.from("muellim_muraciet").insert({ user_id: cariIstifadeci.id });
+      return !r.error;
+    },
+    muellimMuracietiGeriGotur: async function () {
+      if (!client || !cariIstifadeci) return false;
+      var r = await client.from("muellim_muraciet").delete().eq("user_id", cariIstifadeci.id);
+      return !r.error;
+    },
+    muellimmi: async function () {
+      if (!client || !cariIstifadeci) return false;
+      var r = await client.rpc("is_teacher");
+      return !r.error && r.data === true;
+    },
+    menimSimlerim: async function () {
+      if (!client || !cariIstifadeci) return [];
+      var r = await client.from("teacher_sims").select("*").eq("owner", cariIstifadeci.id).order("updated_at", { ascending: false });
+      return r.data || [];
+    },
+    // Yeni simulyator yaradır və ya mövcudunu yeniləyir. Qaytarır: { ok, id, xeta }
+    simYaz: async function (sim, id) {
+      if (!client || !cariIstifadeci) return { ok: false, xeta: "Daxil olmamısınız." };
+      var r = id
+        ? await client.from("teacher_sims").update(sim).eq("id", id).select("id").maybeSingle()
+        : await client.from("teacher_sims").insert(sim).select("id").maybeSingle();
+      if (r.error || !r.data) return { ok: false, xeta: r.error ? r.error.message : "İcazə yoxdur." };
+      return { ok: true, id: r.data.id };
+    },
+    simSil: async function (id) {
+      if (!client || !cariIstifadeci) return false;
+      var r = await client.from("teacher_sims").delete().eq("id", id).select("id");
+      return !r.error && r.data && r.data.length > 0;
+    },
+    // Bir müəllim simulyatoru: təsdiqlənibsə hamı, deyilsə yalnız sahibi və admin görür (RLS)
+    muellimSim: async function (id) {
+      if (!client || !/^[0-9a-f-]{36}$/i.test(id || "")) return null;
+      var r = await client.from("teacher_sims").select("*").eq("id", id).maybeSingle();
+      return r.error ? null : r.data;
+    },
+    // ---- Mənbə faylları (Supabase Storage, gizli "menbeler" qovluğu) ----
+    // Qaytarır: null (uğurlu) və ya xəta mətni
+    menbeYukle: async function (yol, fayl) {
+      if (!client || !cariIstifadeci) return "Daxil olmamısınız.";
+      var r = await client.storage.from("menbeler").upload(yol, fayl, { contentType: fayl.type, upsert: false });
+      return r.error ? r.error.message : null;
+    },
+    // Fayl üçün 1 saatlıq müvəqqəti link (icazə yoxdursa null)
+    menbeLinki: async function (yol) {
+      if (!client || !yol) return null;
+      var r = await client.storage.from("menbeler").createSignedUrl(yol, 3600);
+      return r.error || !r.data ? null : r.data.signedUrl;
+    },
+    menbeFayllariniSil: async function (yollar) {
+      if (!client || !yollar || !yollar.length) return;
+      try { await client.storage.from("menbeler").remove(yollar); } catch (e) {}
+    },
+    paylasilanSimler: async function () {
+      if (!client) return null;
+      var r = await client.from("teacher_sims").select("id, ad, fenn, seviyye, ikon, qisa, addimlar").eq("status", "tesdiq").order("updated_at", { ascending: false }).limit(60);
+      return r.error ? null : r.data;
+    },
+
     // ---- Admin ----
     adminmi: async function () {
       if (!client || !cariIstifadeci) return false;
       var r = await client.rpc("is_admin");
       return !r.error && r.data === true;
+    },
+    adminMuracietler: async function () {
+      if (!client) return null;
+      var r = await client.rpc("admin_muellim_muracietleri");
+      return r.error ? null : r.data;
+    },
+    adminMuellimQerar: async function (userId, tesdiq) {
+      if (!client) return false;
+      var r = await client.rpc("admin_muellim_qerar", { p_user_id: userId, p_tesdiq: tesdiq });
+      return !r.error;
+    },
+    adminMuellimSimleri: async function () {
+      if (!client) return null;
+      var r = await client.rpc("admin_muellim_simleri");
+      return r.error ? null : r.data;
+    },
+    adminSimQerar: async function (id, tesdiq, qeyd) {
+      if (!client) return false;
+      var r = await client.rpc("admin_sim_qerar", { p_id: id, p_tesdiq: tesdiq, p_qeyd: qeyd || null });
+      return !r.error;
     },
     adminStat: async function () {
       if (!client) return null;

@@ -332,11 +332,73 @@ window.SIMULYATORLAR = [
 
 // İnklüziv bölmə: ehtiyaca görə bələdçi
 window.EHTIYACLAR = [
-  { ikon: "👁️", ad: "Görmə çətinliyi", ayar: "Böyük şrift (150%), yüksək kontrast, səsli oxuma. Ekran oxuyucusu ilə simulyatorun vəziyyəti sözlə elan olunur.", sim: ["ph", "ohm"], qeyd: "pH-da rəngdən başqa yazı və nişan da göstərilir." },
-  { ikon: "👂", ad: "Eşitmə çətinliyi", ayar: "Səs effektləri saytda məcburi deyil. Bütün səsli məlumat mətn kimi də göstərilir.", sim: ["atis", "kesrler"], qeyd: "Robotun sadə rejimindəki səsli addımlar ekranda da yazılır." },
-  { ikon: "📖", ad: "Disleksiya (oxuma çətinliyi)", ayar: "Disleksiyaya uyğun şrift və aralıq, səsli oxuma (🔊 düymələri), sadə rejim.", sim: ["bitki", "robot"], qeyd: "Mətnlər qısa saxlanılıb, hər tapşırıq ayrıca sətirdədir." },
-  { ikon: "🎯", ad: "Diqqət çətinliyi (DEHB)", ayar: "Sakit rejim, addım-addım bələdçi, sadə rejim. Bir dəfəyə bir tapşırıq.", sim: ["robot", "atis"], qeyd: "Tapşırıqların yanında qeyd qutuları var: “bitirdim” işarəsi motivasiya verir." },
-  { ikon: "🧩", ad: "Autizm spektri", ayar: "Sakit rejim (animasiya və səs yoxdur), qaranlıq rejim, sadə rejim. Sürprizsiz, proqnozlaşdırıla bilən interfeys.", sim: ["kesrler", "robot"], qeyd: "Əvvəlcədən addımları göstərmək üçün “5 addımda” kartından istifadə edin." },
-  { ikon: "✋", ad: "Hərəkət (motor) çətinliyi", ayar: "Bütün sayt klaviatura ilə idarə olunur (Tab, oxlar, Enter, Space). Düymələr ən azı 44 px böyüklüyündədir.", sim: ["ph", "fesiller"], qeyd: "Sürüşdürmə tələb edən hər hərəkətin düymə ilə alternativi var." },
-  { ikon: "🌱", ad: "Öyrənmə çətinliyi", ayar: "Sadə rejim, şəkilli qısa izah, addım-addım bələdçi, səsli oxuma.", sim: ["bitki", "kesrler"], qeyd: "Əvvəl sadə rejimdə, sonra normal rejimdə işləyin." }
+  { id: "gorme", ikon: "👁️", ad: "Görmə çətinliyi",
+    ayar: "Böyük şrift (150%), yüksək kontrast, səsli oxuma. Ekran oxuyucusu ilə simulyatorun vəziyyəti sözlə elan olunur.",
+    hazir: { font_scale: 150, high_contrast: true, tts_enabled: true }, sim: ["ph", "ohm"], sade: false,
+    sinifde: "Uşağı ekrana yaxın oturdun, simulyatoru “⛶ Tam ekran” ilə açın, ekranda nə baş verdiyini sözlə deyin.",
+    qeyd: "pH-da rəngdən başqa yazı və nişan da göstərilir." },
+  { id: "esitme", ikon: "👂", ad: "Eşitmə çətinliyi",
+    ayar: "Saytda heç bir məlumat yalnız səslə verilmir: hər səsli mesaj ekranda yazı kimi də görünür. Addım-addım bələdçi tapşırığı yazı ilə göstərir.",
+    hazir: { beledci: true }, sim: ["atis", "kesrler"], sade: false,
+    sinifde: "Təlimatı lövhəyə də yazın, danışarkən üzünüz uşağa görünsün, simulyatorda nəyə baxmalı olduğunu barmaqla göstərin.",
+    qeyd: "Robotun sadə rejimindəki səsli addımlar ekranda da yazılır." },
+  { id: "disleksiya", ikon: "📖", ad: "Disleksiya (oxuma çətinliyi)",
+    ayar: "Disleksiyaya uyğun şrift və aralıq, böyük şrift (125%), səsli oxuma (🔊 düymələri).",
+    hazir: { dyslexia_font: true, font_scale: 125, tts_enabled: true }, sim: ["bitki", "robot"], sade: false,
+    sinifde: "Test suallarını 🔊 düyməsi ilə oxutdurun, cavabı şifahi qəbul edin. “Sadə lüğət”dəki sözləri əvvəlcədən birlikdə oxuyun.",
+    qeyd: "Mətnlər qısa saxlanılıb, hər tapşırıq ayrıca sətirdədir." },
+  { id: "dehb", ikon: "🎯", ad: "Diqqət çətinliyi (DEHB)",
+    ayar: "Sakit rejim, addım-addım bələdçi, sadə rejim. Bir dəfəyə bir tapşırıq.",
+    hazir: { calm_mode: true, beledci: true, simple_mode: true }, sim: ["robot", "atis"], sade: true,
+    sinifde: "10–15 dəqiqəlik qısa seanslar edin, aralarda hərəkətli fasilə verin. Hər bitən tapşırığı qutucuqla işarələtdirin.",
+    qeyd: "Tapşırıqların yanında qeyd qutuları var: “bitirdim” işarəsi motivasiya verir." },
+  { id: "autizm", ikon: "🧩", ad: "Autizm spektri",
+    ayar: "Sakit rejim (animasiyalar yavaşlayır, avtomatik səs sönür), sadə rejim, addım-addım bələdçi. Sürprizsiz, proqnozlaşdırıla bilən interfeys.",
+    hazir: { calm_mode: true, simple_mode: true, beledci: true }, sim: ["kesrler", "robot"], sade: true,
+    sinifde: "Dərsdən əvvəl “Mənim planım” vizual cədvəlini çap edib göstərin. Dəyişiklik olacaqsa, əvvəlcədən xəbər verin.",
+    qeyd: "Əvvəlcədən addımları göstərmək üçün “5 addımda” kartından istifadə edin." },
+  { id: "motor", ikon: "✋", ad: "Hərəkət (motor) çətinliyi",
+    ayar: "Bütün sayt klaviatura ilə idarə olunur (Tab, oxlar, Enter, Space). Düymələr ən azı 44 px-dir, böyük şrift onları daha da böyüdür. Sadə rejimdə düymə azdır.",
+    hazir: { font_scale: 125, simple_mode: true }, sim: ["ph", "fesiller"], sade: true,
+    sinifde: "Uşağa siçan əvəzinə klaviatura və ya planşet təklif edin. Vaxt məhdudiyyəti qoymayın.",
+    qeyd: "Sürüşdürmə tələb edən hər hərəkətin düymə ilə alternativi var." },
+  { id: "oyrenme", ikon: "🌱", ad: "Öyrənmə çətinliyi",
+    ayar: "Sadə rejim, şəkilli qısa izah, addım-addım bələdçi, səsli oxuma.",
+    hazir: { simple_mode: true, beledci: true, tts_enabled: true }, sim: ["bitki", "kesrler"], sade: true,
+    sinifde: "Bir anlayışı bir neçə dəfə, müxtəlif yolla göstərin: simulyator, real əşya, şəkil. Kiçik uğuru da tərifləyin.",
+    qeyd: "Əvvəl sadə rejimdə, sonra normal rejimdə işləyin." }
+];
+
+// Sadə lüğət: simulyatorlardakı əsas sözlərin qısa, sadə izahı (oxuma və öyrənmə çətinliyi olan uşaqlar üçün)
+// s: söz, i: ikon, t: izah, sim: aid olduğu simulyator
+window.SADE_LUGET = [
+  { s: "Cərəyan", i: "⚡", sim: "ohm", t: "Naqildə elektrik yüklərinin (elektronların) bir istiqamətdə hərəkəti. Amperlə (A) ölçülür." },
+  { s: "Gərginlik", i: "🔋", sim: "ohm", t: "Elektrik yüklərini dövrədə hərəkətə gətirən səbəb. Batareya gərginlik yaradır. Voltla (V) ölçülür." },
+  { s: "Müqavimət", i: "🧱", sim: "ohm", t: "Maddənin cərəyana mane olması. Müqavimət böyük olanda cərəyan kiçik olur. Omla (Ω) ölçülür." },
+  { s: "Trayektoriya", i: "🎯", sim: "atis", t: "Cismin hərəkət edərkən keçdiyi xətt. Atılan top əyri xətlə (parabola ilə) uçur." },
+  { s: "Cazibə", i: "🌍", sim: "atis", t: "Planetin cisimləri özünə tərəf çəkməsi. Ayda cazibə Yerdəkindən təxminən 6 dəfə zəifdir." },
+  { s: "pH", i: "🧪", sim: "ph", t: "Məhlulun nə qədər turş və ya qələvi olduğunu göstərən rəqəm (0-dan 14-ə qədər). 7 neytraldır." },
+  { s: "Turşu", i: "🍋", sim: "ph", t: "pH-ı 7-dən kiçik olan maddə, məsələn limon şirəsi və sirkə. Laboratoriyada maddələri dadmaq olmaz!" },
+  { s: "Qələvi", i: "🧼", sim: "ph", t: "pH-ı 7-dən böyük olan maddə, məsələn sabunlu su və ammonyak məhlulu." },
+  { s: "İndikator", i: "🎨", sim: "ph", t: "Mühitə görə rəngini dəyişən maddə. Turşunu və qələvini tanımağa kömək edir." },
+  { s: "Fotosintez", i: "🌱", sim: "bitki", t: "Bitkinin işıqdan istifadə edərək su və karbon qazından özü üçün qida hazırlaması. Bu zaman oksigen ayrılır." },
+  { s: "İmmunitet", i: "🛡️", sim: "qics", t: "Bədənin mikroblardan və viruslardan özünü qoruma bacarığı." },
+  { s: "Virus", i: "🦠", sim: "qics", t: "Çox kiçik törədici. Yalnız canlı hüceyrənin içində çoxala bilir." },
+  { s: "Populyasiya", i: "🐇", sim: "ekosistem", t: "Eyni yerdə yaşayan eyni növ canlıların hamısı, məsələn meşədəki bütün dovşanlar." },
+  { s: "Yırtıcı və şikar", i: "🦊", sim: "ekosistem", t: "Yırtıcı başqa heyvanı ovlayıb yeyir (tülkü). Şikar ovlanan heyvandır (dovşan)." },
+  { s: "Kəsr", i: "🍕", sim: "kesrler", t: "Bütövün bərabər hissələrindən bir neçəsi. 3/4: bütöv 4 bərabər hissəyə bölünüb, 3 hissə götürülüb." },
+  { s: "Surət və məxrəc", i: "➗", sim: "kesrler", t: "Kəsrin üstündəki rəqəm surətdir (neçə hissə götürülüb), altındakı məxrəcdir (bütöv neçə hissəyə bölünüb)." },
+  { s: "Yerin oxu", i: "🌐", sim: "fesiller", t: "Yerin öz ətrafında fırlandığı xəyali xətt. Ox təxminən 23,5° maildir, buna görə fəsillər dəyişir." },
+  { s: "Alqoritm", i: "🤖", sim: "robot", t: "Məqsədə çatmaq üçün ardıcıl, dəqiq addımlar. Robot üçün yazdığın proqram da alqoritmdir." },
+  { s: "Dövr (təkrarla)", i: "🔁", sim: "robot", t: "Eyni əmrin bir neçə dəfə yerinə yetirilməsi. Məsələn: “irəli” × 4." }
+];
+
+// "Mənim planım": autizm spektri və diqqət çətinliyi olan uşaqlar üçün çap olunan vizual cədvəl
+window.VIZUAL_PLAN = [
+  { i: "💻", t: "Simulyatoru açıram" },
+  { i: "👀", t: "Ekrana baxıram, nə olduğunu deyirəm" },
+  { i: "👆", t: "Bir düyməni basıram və ya sürgünü çəkirəm" },
+  { i: "✅", t: "Tapşırığı bitirib qutucuğu işarələyirəm" },
+  { i: "📝", t: "3 sualı cavablandırıram" },
+  { i: "🎉", t: "Fasilə! Bacardım" }
 ];
