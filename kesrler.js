@@ -127,11 +127,11 @@ SIM_MODUL.kesrler = function (api) {
   } else {
     olc = api.olcu([["a", "Birinci kəsr"], ["b", "İkinci kəsr"], ["n", "Müqayisə"]]);
     var b1 = api.blok("Birinci kəsr (bənövşəyi)");
-    sAm = api.surgu(b1, { ad: "Məxrəc: neçə hissə", min: 1, max: 12, val: A.m }, function (v) { A.m = v; A.s = Math.min(A.s, v); sAs.max = v; sAs.qoy(A.s); doldur(A); tesvir(); });
-    sAs = api.surgu(b1, { ad: "Surət: neçə hissə rənglənib", min: 0, max: A.m, val: A.s }, function (v) { A.s = v; doldur(A); tesvir(); });
+    sAm = api.surgu(b1, { ad: "1-ci kəsrin məxrəci: neçə hissə", min: 1, max: 12, val: A.m }, function (v) { A.m = v; A.s = Math.min(A.s, v); sAs.max = v; sAs.qoy(A.s); doldur(A); tesvir(); });
+    sAs = api.surgu(b1, { ad: "1-ci kəsrin surəti: neçə hissə rənglənib", min: 0, max: A.m, val: A.s }, function (v) { A.s = v; doldur(A); tesvir(); });
     var b2 = api.blok("İkinci kəsr (yaşıl)");
-    sBm = api.surgu(b2, { ad: "Məxrəc: neçə hissə", min: 1, max: 12, val: B.m }, function (v) { B.m = v; B.s = Math.min(B.s, v); sBs.max = v; sBs.qoy(B.s); doldur(B); tesvir(); });
-    sBs = api.surgu(b2, { ad: "Surət: neçə hissə rənglənib", min: 0, max: B.m, val: B.s }, function (v) { B.s = v; doldur(B); tesvir(); });
+    sBm = api.surgu(b2, { ad: "2-ci kəsrin məxrəci: neçə hissə", min: 1, max: 12, val: B.m }, function (v) { B.m = v; B.s = Math.min(B.s, v); sBs.max = v; sBs.qoy(B.s); doldur(B); tesvir(); });
+    sBs = api.surgu(b2, { ad: "2-ci kəsrin surəti: neçə hissə rənglənib", min: 0, max: B.m, val: B.s }, function (v) { B.s = v; doldur(B); tesvir(); });
     var b3 = api.blok("Fiqur");
     var q3 = api.dugmeQrup(b3);
     var d1 = api.dugme(q3, "◯ Dairə", "ikinci", function () { fiqur = "dairə"; d1.setAttribute("aria-pressed", "true"); d2.setAttribute("aria-pressed", "false"); });

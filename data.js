@@ -24,7 +24,7 @@ window.SEVIYYELER = {
 window.SIMULYATORLAR = [
   {
     id: "ohm",
-    ad: "Elektrik dövrəsi və Ohm qanunu",
+    ad: "Elektrik dövrəsi və Om qanunu",
     fenn: "fizika",
     seviyye: ["orta"],
     sinif: "8-ci sinif",
@@ -114,7 +114,7 @@ window.SIMULYATORLAR = [
     ipucu: [
       { k: 0, t: "Siyahıdan bir maddə seç, məsələn limon şirəsi." },
       { k: 1, t: "“Su əlavə et” düyməsini bas və pH göstəricisinə bax." },
-      { k: 2, t: "Stəkanı boşaltmaq üçün “Sıfırla” düyməsini bas və başqa maddəni yoxla." }
+      { k: 2, t: "“Stəkanı təzələ” düyməsini bas: stəkan su əlavə etməzdən əvvəlki halına qayıdır. Sonra başqa maddəni yoxla." }
     ],
     addimlar: [
       "Şagirdlərə 3 məhsul göstərin: limon, su, sabun. “Hansı turşudur?” deyə soruşun.",
@@ -250,7 +250,7 @@ window.SIMULYATORLAR = [
     ipucu: [
       { k: 0, t: "Birinci kəsrin məxrəcini seç: fiqur neçə hissəyə bölünsün?" },
       { k: 1, t: "Birinci kəsrin surətini seç: neçə hissə rənglənsin?" },
-      { k: 4, t: "İndi ikinci kəsri qur və müqayisə işarəsinə bax." }
+      { k: 2, t: "İndi ikinci kəsri qur və müqayisə işarəsinə bax." }
     ],
     addimlar: [
       "Real alma və ya kağız dairəni yarıya bölərək başlayın.",
@@ -327,16 +327,150 @@ window.SIMULYATORLAR = [
       "Səhv olanda “xətanı tap” oyunu edin: hansı addım səhvdir?",
       "“Təkrarla” ilə proqramı qısaldın və mini-testi həll edin."
     ]
+  },
+  {
+    id: "sulfat",
+    ad: "Sulfat turşusunun reaksiyaları",
+    fenn: "kimya",
+    seviyye: ["orta", "yuxari"],
+    sinif: "8–11-ci sinif",
+    ikon: "⚗️",
+    qisa: "Maddəni özün seç və sulfat turşusuna at: qaz, çöküntü, rəng dəyişməsi, istilik, yoxsa heç nə?",
+    acar: ["sulfat", "turşu", "H2SO4", "reaksiya", "metal", "sink", "maqnezium", "dəmir", "mis", "alüminium", "hidrogen", "çöküntü", "barium", "soda", "şəkər", "neytrallaşma", "passivləşmə", "kimya"],
+    meqsed: "Sulfat turşusunun metallar, əsasi oksid, qələvi və duzlarla reaksiyalarını müqayisə etmək, seyreltilmiş və qatı turşunun fərqini görmək.",
+    tapsiriq: [
+      "Sink, maqnezium və dəmiri seyreltilmiş turşuya at. Hansında qaz daha sürətlə ayrılır? Metalları fəallığına görə düz.",
+      "Misi əvvəl seyreltilmiş, sonra qatı turşuya at. Nəticələr niyə fərqlidir? Hər iki tənliyi dəftərə yaz.",
+      "BaCl₂, CuO və sodanı sına. Hansı reaksiyada çöküntü, hansında qaz, hansında rəng dəyişməsi oldu? Qazı “yanan çöp”lə yoxla."
+    ],
+    test: [
+      { s: "Sulfat turşusu ilə reaksiyada hidrogen ayırmayan metal hansıdır?", v: ["Sink", "Maqnezium", "Mis", "Dəmir"], d: 2, i: "Mis fəallıq sırasında hidrogendən sonradır, seyreltilmiş turşudan hidrogeni sıxışdırmır." },
+      { s: "H₂SO₄ + BaCl₂ reaksiyasında hansı çöküntü alınır?", v: ["BaSO₄ (ağ)", "CuSO₄ (göy)", "AgCl (ağ)", "Fe(OH)₃ (qonur)"], d: 0, i: "Barium sulfat suda həll olmur, ağ çöküntü verir." },
+      { s: "Qatı sulfat turşusu şəkərlə reaksiyada özünü necə göstərir?", v: ["Qələvi kimi", "Su çəkici kimi", "İndikator kimi", "Heç reaksiya getmir"], d: 1, i: "Qatı H₂SO₄ şəkərdən suyu çəkir, geriyə kömür (karbon) qalır." }
+    ],
+    sade: "Maddəni turşuya at və bax: qabarcıq çıxır, rəng dəyişir, ağ çöküntü yaranır, yoxsa heç nə olmur?",
+    ipucu: [
+      { k: 0, t: "Siyahıdan maddəni seç, məsələn sink." },
+      { k: 1, t: "Turşunun qatılığını seç: əvvəl seyreltilmiş." },
+      { k: 2, t: "“Turşuya əlavə et” düyməsini bas və stəkana bax." },
+      { k: 3, t: "Qaz ayrılırsa, “Qazı yoxla” düyməsi ilə onu tanı." }
+    ],
+    addimlar: [
+      "Dərsdən əvvəl metalların fəallıq sırasını lövhəyə yazın.",
+      "Şagirdlər fərziyyə yürütsün: sink, mis və maqnezium turşuda necə davranacaq?",
+      "Simulyatorda hər maddəni seyreltilmiş turşuda sınayın, müşahidə cədvəlini doldurun.",
+      "Sonra mis, dəmir və şəkəri qatı turşuda sınayın, fərqi müzakirə edin.",
+      "Təhlükəsizlik qaydasını təkrarlayın: “turşunu suya tök” və mini-testi həll edin."
+    ]
+  },
+  {
+    id: "qicsyol",
+    ad: "QİÇS: HİV necə keçir, necə keçmir?",
+    fenn: "biologiya",
+    seviyye: ["orta", "yuxari"],
+    sinif: "8–11-ci sinif",
+    ikon: "🎗️",
+    qisa: "Gündəlik vəziyyətləri iki qutuya ayır: HİV keçmir, yoxsa keçə bilər? Qorunma yollarını öyrən.",
+    acar: ["qiçs", "hiv", "virus", "immunitet", "yoluxma", "qorunma", "qan", "iynə", "sağlamlıq", "biologiya", "ayrı-seçkilik"],
+    meqsed: "HİV-in hansı yollarla keçdiyini və keçmədiyini ayırd etmək, qorunma yollarını bilmək və HİV-lə yaşayan insanlara qarşı ayrı-seçkiliyin əsassız olduğunu anlamaq.",
+    tapsiriq: [
+      "Bütün vəziyyətləri qutulara ayır. Neçə düz cavab verdin?",
+      "“Keçə bilər” qutusundakı vəziyyətlərin ortaq cəhəti nədir? Bir cümlə ilə yaz.",
+      "Hər riskli vəziyyət üçün bir qorunma yolu yaz və sinif yoldaşınla müqayisə et."
+    ],
+    test: [
+      { s: "HİV hansı bədən mayesi ilə keçə bilər?", v: ["Göz yaşı", "Tər", "Qan", "Tüpürcək"], d: 2, i: "HİV qan, cinsi əlaqə zamanı mayelər və ana südü ilə keçə bilər. Göz yaşı, tər, tüpürcək keçirmir." },
+      { s: "Hansı davranış HİV-dən qoruyur?", v: ["Şəxsi ülgüc və birdəfəlik iynə", "Ortaq iynə", "Ortaq ülgüc", "Yoxlanmamış qan"], d: 0, i: "Qanla təmasda olan alətlər şəxsi və ya steril olmalıdır." },
+      { s: "Sinifdə HİV-lə yaşayan şagird var. Düzgün davranış hansıdır?", v: ["Onu ayrı oturtmaq", "Hamı ilə eyni, hörmətlə davranmaq", "Onunla danışmamaq", "Məktəbdən çıxarmaq"], d: 1, i: "Gündəlik təmas təhlükəsizdir. Ayrı-seçkilik həm yanlış, həm də qanuna ziddir." }
+    ],
+    sade: "Şəkilə bax və seç: HİV bu yolla keçir, yoxsa keçmir? Əl sıxmaq, qucaqlaşmaq təhlükəsizdir.",
+    ipucu: [
+      { k: 0, t: "Kartı oxu. HİV bu yolla keçmirsə, “Keçmir” düyməsini bas." },
+      { k: 1, t: "Qan və ya iynə varsa, ola bilər ki, “Keçə bilər” düzgün cavabdır." },
+      { k: 2, t: "İzahı oxu, sonra “Növbəti” düyməsini bas." }
+    ],
+    addimlar: [
+      "Mövzuya həssas yanaşın: dərsdə heç kimin sağlamlıq vəziyyəti soruşulmur.",
+      "Şagirdlərdən HİV haqqında eşitdikləri “mif”ləri anonim kağızlara yazmağı xahiş edin.",
+      "Simulyatorda vəziyyətləri birlikdə qutulara ayırın, hər izahı ucadan oxuyun.",
+      "Mifləri simulyatorun nəticələri ilə yoxlayın: hansı düz, hansı səhv idi?",
+      "“HİV və QİÇS: immun sistem” simulyatoru ilə virusun bədənə təsirini göstərin və mini-testi həll edin."
+    ]
   }
 ];
 
 // İnklüziv bölmə: ehtiyaca görə bələdçi
 window.EHTIYACLAR = [
-  { ikon: "👁️", ad: "Görmə çətinliyi", ayar: "Böyük şrift (150%), yüksək kontrast, səsli oxuma. Ekran oxuyucusu ilə simulyatorun vəziyyəti sözlə elan olunur.", sim: ["ph", "ohm"], qeyd: "pH-da rəngdən başqa yazı və nişan da göstərilir." },
-  { ikon: "👂", ad: "Eşitmə çətinliyi", ayar: "Səs effektləri saytda məcburi deyil. Bütün səsli məlumat mətn kimi də göstərilir.", sim: ["atis", "kesrler"], qeyd: "Robotun sadə rejimindəki səsli addımlar ekranda da yazılır." },
-  { ikon: "📖", ad: "Disleksiya (oxuma çətinliyi)", ayar: "Disleksiyaya uyğun şrift və aralıq, səsli oxuma (🔊 düymələri), sadə rejim.", sim: ["bitki", "robot"], qeyd: "Mətnlər qısa saxlanılıb, hər tapşırıq ayrıca sətirdədir." },
-  { ikon: "🎯", ad: "Diqqət çətinliyi (DEHB)", ayar: "Sakit rejim, addım-addım bələdçi, sadə rejim. Bir dəfəyə bir tapşırıq.", sim: ["robot", "atis"], qeyd: "Tapşırıqların yanında qeyd qutuları var: “bitirdim” işarəsi motivasiya verir." },
-  { ikon: "🧩", ad: "Autizm spektri", ayar: "Sakit rejim (animasiya və səs yoxdur), qaranlıq rejim, sadə rejim. Sürprizsiz, proqnozlaşdırıla bilən interfeys.", sim: ["kesrler", "robot"], qeyd: "Əvvəlcədən addımları göstərmək üçün “5 addımda” kartından istifadə edin." },
-  { ikon: "✋", ad: "Hərəkət (motor) çətinliyi", ayar: "Bütün sayt klaviatura ilə idarə olunur (Tab, oxlar, Enter, Space). Düymələr ən azı 44 px böyüklüyündədir.", sim: ["ph", "fesiller"], qeyd: "Sürüşdürmə tələb edən hər hərəkətin düymə ilə alternativi var." },
-  { ikon: "🌱", ad: "Öyrənmə çətinliyi", ayar: "Sadə rejim, şəkilli qısa izah, addım-addım bələdçi, səsli oxuma.", sim: ["bitki", "kesrler"], qeyd: "Əvvəl sadə rejimdə, sonra normal rejimdə işləyin." }
+  { id: "gorme", ikon: "👁️", ad: "Görmə çətinliyi",
+    ayar: "Böyük şrift (150%), yüksək kontrast, səsli oxuma. Ekran oxuyucusu ilə simulyatorun vəziyyəti sözlə elan olunur.",
+    hazir: { font_scale: 150, high_contrast: true, tts_enabled: true }, sim: ["ph", "ohm"], sade: false,
+    sinifde: "Uşağı ekrana yaxın oturdun, simulyatoru “⛶ Tam ekran” ilə açın, ekranda nə baş verdiyini sözlə deyin.",
+    qeyd: "pH-da rəngdən başqa yazı və nişan da göstərilir." },
+  { id: "esitme", ikon: "👂", ad: "Eşitmə çətinliyi",
+    ayar: "Saytda heç bir məlumat yalnız səslə verilmir: hər səsli mesaj ekranda yazı kimi də görünür. Addım-addım bələdçi tapşırığı yazı ilə göstərir.",
+    hazir: { beledci: true }, sim: ["atis", "kesrler"], sade: false,
+    sinifde: "Təlimatı lövhəyə də yazın, danışarkən üzünüz uşağa görünsün, simulyatorda nəyə baxmalı olduğunu barmaqla göstərin.",
+    qeyd: "Robotun sadə rejimindəki səsli addımlar ekranda da yazılır." },
+  { id: "disleksiya", ikon: "📖", ad: "Disleksiya (oxuma çətinliyi)",
+    ayar: "Disleksiyaya uyğun şrift və aralıq, böyük şrift (125%), səsli oxuma (🔊 düymələri).",
+    hazir: { dyslexia_font: true, font_scale: 125, tts_enabled: true }, sim: ["bitki", "robot"], sade: false,
+    sinifde: "Test suallarını 🔊 düyməsi ilə oxutdurun, cavabı şifahi qəbul edin. “Sadə lüğət”dəki sözləri əvvəlcədən birlikdə oxuyun.",
+    qeyd: "Mətnlər qısa saxlanılıb, hər tapşırıq ayrıca sətirdədir." },
+  { id: "dehb", ikon: "🎯", ad: "Diqqət çətinliyi (DEHB)",
+    ayar: "Sakit rejim, addım-addım bələdçi, sadə rejim. Bir dəfəyə bir tapşırıq.",
+    hazir: { calm_mode: true, beledci: true, simple_mode: true }, sim: ["robot", "atis"], sade: true,
+    sinifde: "10–15 dəqiqəlik qısa seanslar edin, aralarda hərəkətli fasilə verin. Hər bitən tapşırığı qutucuqla işarələtdirin.",
+    qeyd: "Tapşırıqların yanında qeyd qutuları var: “bitirdim” işarəsi motivasiya verir." },
+  { id: "autizm", ikon: "🧩", ad: "Autizm spektri",
+    ayar: "Sakit rejim (animasiyalar yavaşlayır, avtomatik səs sönür), sadə rejim, addım-addım bələdçi. Sürprizsiz, proqnozlaşdırıla bilən interfeys.",
+    hazir: { calm_mode: true, simple_mode: true, beledci: true }, sim: ["kesrler", "robot"], sade: true,
+    sinifde: "Dərsdən əvvəl “Mənim planım” vizual cədvəlini çap edib göstərin. Dəyişiklik olacaqsa, əvvəlcədən xəbər verin.",
+    qeyd: "Əvvəlcədən addımları göstərmək üçün “5 addımda” kartından istifadə edin." },
+  { id: "motor", ikon: "✋", ad: "Hərəkət (motor) çətinliyi",
+    ayar: "Bütün sayt klaviatura ilə idarə olunur (Tab, oxlar, Enter, Space). Düymələr ən azı 44 px-dir, böyük şrift onları daha da böyüdür. Sadə rejimdə düymə azdır.",
+    hazir: { font_scale: 125, simple_mode: true }, sim: ["ph", "fesiller"], sade: true,
+    sinifde: "Uşağa siçan əvəzinə klaviatura və ya planşet təklif edin. Vaxt məhdudiyyəti qoymayın.",
+    qeyd: "Sürüşdürmə tələb edən hər hərəkətin düymə ilə alternativi var." },
+  { id: "oyrenme", ikon: "🌱", ad: "Öyrənmə çətinliyi",
+    ayar: "Sadə rejim, şəkilli qısa izah, addım-addım bələdçi, səsli oxuma.",
+    hazir: { simple_mode: true, beledci: true, tts_enabled: true }, sim: ["bitki", "kesrler"], sade: true,
+    sinifde: "Bir anlayışı bir neçə dəfə, müxtəlif yolla göstərin: simulyator, real əşya, şəkil. Kiçik uğuru da tərifləyin.",
+    qeyd: "Əvvəl sadə rejimdə, sonra normal rejimdə işləyin." }
+];
+
+// Sadə lüğət: simulyatorlardakı əsas sözlərin qısa, sadə izahı (oxuma və öyrənmə çətinliyi olan uşaqlar üçün)
+// s: söz, i: ikon, t: izah, sim: aid olduğu simulyator
+window.SADE_LUGET = [
+  { s: "Cərəyan", i: "⚡", sim: "ohm", t: "Naqildə elektrik yüklərinin (elektronların) bir istiqamətdə hərəkəti. Amperlə (A) ölçülür." },
+  { s: "Gərginlik", i: "🔋", sim: "ohm", t: "Elektrik yüklərini dövrədə hərəkətə gətirən səbəb. Batareya gərginlik yaradır. Voltla (V) ölçülür." },
+  { s: "Müqavimət", i: "🧱", sim: "ohm", t: "Maddənin cərəyana mane olması. Müqavimət böyük olanda cərəyan kiçik olur. Omla (Ω) ölçülür." },
+  { s: "Trayektoriya", i: "🎯", sim: "atis", t: "Cismin hərəkət edərkən keçdiyi xətt. Atılan top əyri xətlə (parabola ilə) uçur." },
+  { s: "Cazibə", i: "🌍", sim: "atis", t: "Planetin cisimləri özünə tərəf çəkməsi. Ayda cazibə Yerdəkindən təxminən 6 dəfə zəifdir." },
+  { s: "pH", i: "🧪", sim: "ph", t: "Məhlulun nə qədər turş və ya qələvi olduğunu göstərən rəqəm (0-dan 14-ə qədər). 7 neytraldır." },
+  { s: "Turşu", i: "🍋", sim: "ph", t: "pH-ı 7-dən kiçik olan maddə, məsələn limon şirəsi və sirkə. Laboratoriyada maddələri dadmaq olmaz!" },
+  { s: "Qələvi", i: "🧼", sim: "ph", t: "pH-ı 7-dən böyük olan maddə, məsələn sabunlu su və ammonyak məhlulu." },
+  { s: "İndikator", i: "🎨", sim: "ph", t: "Mühitə görə rəngini dəyişən maddə. Turşunu və qələvini tanımağa kömək edir." },
+  { s: "Fotosintez", i: "🌱", sim: "bitki", t: "Bitkinin işıqdan istifadə edərək su və karbon qazından özü üçün qida hazırlaması. Bu zaman oksigen ayrılır." },
+  { s: "İmmunitet", i: "🛡️", sim: "qics", t: "Bədənin mikroblardan və viruslardan özünü qoruma bacarığı." },
+  { s: "Sulfat turşusu", i: "⚗️", sim: "sulfat", t: "Güclü turşu, formulu H₂SO₄. Metallarla reaksiyada çox vaxt hidrogen qazı ayrılır. Dəriyə toxunmamalıdır." },
+  { s: "Çöküntü", i: "🧂", sim: "sulfat", t: "Reaksiya zamanı əmələ gələn və suda həll olmayan bərk maddə. Stəkanın dibinə çökür." },
+  { s: "Yoluxma", i: "🎗️", sim: "qicsyol", t: "Xəstəlik törədicisinin bir insandan başqasına keçməsi. HİV gündəlik təmasla keçmir." },
+  { s: "Virus", i: "🦠", sim: "qics", t: "Çox kiçik törədici. Yalnız canlı hüceyrənin içində çoxala bilir." },
+  { s: "Populyasiya", i: "🐇", sim: "ekosistem", t: "Eyni yerdə yaşayan eyni növ canlıların hamısı, məsələn meşədəki bütün dovşanlar." },
+  { s: "Yırtıcı və şikar", i: "🦊", sim: "ekosistem", t: "Yırtıcı başqa heyvanı ovlayıb yeyir (tülkü). Şikar ovlanan heyvandır (dovşan)." },
+  { s: "Kəsr", i: "🍕", sim: "kesrler", t: "Bütövün bərabər hissələrindən bir neçəsi. 3/4: bütöv 4 bərabər hissəyə bölünüb, 3 hissə götürülüb." },
+  { s: "Surət və məxrəc", i: "➗", sim: "kesrler", t: "Kəsrin üstündəki rəqəm surətdir (neçə hissə götürülüb), altındakı məxrəcdir (bütöv neçə hissəyə bölünüb)." },
+  { s: "Yerin oxu", i: "🌐", sim: "fesiller", t: "Yerin öz ətrafında fırlandığı xəyali xətt. Ox təxminən 23,5° maildir, buna görə fəsillər dəyişir." },
+  { s: "Alqoritm", i: "🤖", sim: "robot", t: "Məqsədə çatmaq üçün ardıcıl, dəqiq addımlar. Robot üçün yazdığın proqram da alqoritmdir." },
+  { s: "Dövr (təkrarla)", i: "🔁", sim: "robot", t: "Eyni əmrin bir neçə dəfə yerinə yetirilməsi. Məsələn: “irəli” × 4." }
+];
+
+// "Mənim planım": autizm spektri və diqqət çətinliyi olan uşaqlar üçün çap olunan vizual cədvəl
+window.VIZUAL_PLAN = [
+  { i: "💻", t: "Simulyatoru açıram" },
+  { i: "👀", t: "Ekrana baxıram, nə olduğunu deyirəm" },
+  { i: "👆", t: "Bir düyməni basıram və ya sürgünü çəkirəm" },
+  { i: "✅", t: "Tapşırığı bitirib qutucuğu işarələyirəm" },
+  { i: "📝", t: "Test suallarını cavablandırıram" },
+  { i: "🎉", t: "Fasilə! Bacardım" }
 ];

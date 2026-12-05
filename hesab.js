@@ -14,7 +14,7 @@
     b.appendChild(el("h2", { text: "Google ilə daxil olun" }));
     b.appendChild(el("p", { "data-oxu": "", text: "Saytın hamısı girişsiz işləyir. Daxil olsanız, seçilmiş simulyatorlarınız, test nəticələriniz və əlçatanlıq ayarlarınız bütün cihazlarınızda saxlanılır." }));
     if (!DB.hazir) {
-      b.appendChild(el("p", { class: "qeyd xeberdar", text: "Baza hələ qoşulmayıb. Sayt sahibi js/config.js faylına Supabase məlumatlarını yazdıqdan sonra giriş işləyəcək." }));
+      b.appendChild(el("p", { class: "qeyd xeberdar", text: DB.qosulmaMesaji() }));
     } else {
       var g = el("button", { type: "button", class: "btn btn-google boyuk" });
       g.innerHTML = GOOGLE_IKON + "<span>Google ilə daxil ol</span>";
@@ -50,7 +50,7 @@
     ROLLAR.forEach(function (r) {
       var b = el("button", { type: "button", class: "btn ikinci kicik", "aria-pressed": p.role === r[0] ? "true" : "false", text: r[1], onclick: async function () {
         var ok = await DB.profilYenile({ role: r[0] });
-        if (ok) { p.role = r[0]; rq.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); toast("Rol yadda saxlandı.", "ugur"); }
+        if (ok) { p.role = r[0]; rq.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); toast("Rol yadda saxlandı.", "ugur"); document.dispatchEvent(new Event("elm:rol")); goster(user); }
         else toast("Saxlamaq alınmadı.", "xeta");
       } });
       rq.appendChild(b);
@@ -75,6 +75,18 @@
     ab.appendChild(el("p", { style: "color:var(--zeif)", text: "Ayarlarınız hesabınızda saxlanılır və başqa cihazda daxil olanda avtomatik açılır." }));
     ab.appendChild(el("button", { type: "button", class: "btn", text: "Ayarları dəyiş", onclick: function () { ELC.panelAc(); } }));
     sol.appendChild(ab);
+
+    // Müəllim studiyası: yalnız "Müəllim" rolunu seçənlərə və təsdiqlənmiş müəllimlərə görünür (şagirdə yox)
+    var muellim = await DB.muellimmi();
+    if (muellim || p.role === "muellim") {
+      sol.appendChild(el("section", { class: "blok", "aria-labelledby": "studiya-bas" }, [
+        el("h2", { id: "studiya-bas", text: "🧑‍🏫 Müəllim studiyası" }),
+        el("p", { style: "color:var(--zeif)", text: muellim
+          ? "Addım-addım simulyator hazırlayın. Admin icazə verəndən sonra hamı görəcək."
+          : "Simulyator hazırlamaq üçün müəllim olduğunuzu admin təsdiqləməlidir. Studiyada müraciət edə bilərsiniz." }),
+        el("a", { class: "btn", href: "muellim.html", text: muellim ? "Studiyanı aç" : "Müraciət et" })
+      ]));
+    }
 
     // Admin keçidi
     if (await DB.adminmi()) sol.appendChild(el("div", { class: "blok" }, [el("a", { class: "btn ikinci", href: "admin.html", text: "📊 Admin statistikası" })]));
@@ -122,7 +134,7 @@
       var st = el("div", { class: "stat-kartlar", style: "margin-bottom:14px" }, [
         el("div", { class: "blok" }, [el("b", { text: String(nets.length) }), "həll edilmiş test"]),
         el("div", { class: "blok" }, [el("b", { text: orta + "%" }), "orta nəticə"]),
-        el("div", { class: "blok" }, [el("b", { text: String(nets.filter(function (n) { return n.score === n.total; }).length) }), "tam bal (3 / 3)"])
+        el("div", { class: "blok" }, [el("b", { text: String(nets.filter(function (n) { return n.score === n.total; }).length) }), "tam bal"])
       ]);
       nb.appendChild(st);
       var tw = el("div", { class: "cedvel-sarici" });

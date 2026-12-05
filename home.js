@@ -138,7 +138,7 @@
     var qeyd = document.getElementById("pop-qeyd");
     if (!b) {
       qeyd.hidden = false;
-      qeyd.textContent = DB.hazir ? "Sayğacı yükləmək alınmadı. Simulyatorlar yenə də işləyir." : "Baza hələ qoşulmayıb. Sayğac baza qoşulduqdan sonra görünəcək, simulyatorlar indi də işləyir.";
+      qeyd.textContent = DB.hazir ? "Sayğacı yükləmək alınmadı. Simulyatorlar yenə də işləyir." : DB.qosulmaMesaji();
       document.getElementById("top-siyahi").hidden = true;
       return;
     }
@@ -153,6 +153,52 @@
     if (c) document.getElementById("canli-nisan").appendChild(el("span", { class: "canli", text: "Canlı" }));
   }
 
-  filtrleriQur(); cek(); bazaYukle();
+  // Simulyator sayını avtomatik yazır (yeni simulyator əlavə olunanda HTML-i dəyişmək lazım deyil)
+  var sayP = document.querySelector("#simulyatorlar .bolme-bas p");
+  if (sayP) sayP.textContent = Object.keys(FENNLER).length + " fənn, " + SIMULYATORLAR.length + " interaktiv laboratoriya. Hamısı girişsiz açılır.";
+  // ---- Müəllimlərin hazırladığı (admin təsdiqli) simulyatorlar ----
+  async function muellimSimleri() {
+    var seb = document.getElementById("muellim-sebeke"), qeyd = document.getElementById("muellim-qeyd");
+    var list = await DB.paylasilanSimler();
+    if (!list || !list.length) {
+      qeyd.hidden = false;
+      qeyd.textContent = !DB.hazir ? DB.qosulmaMesaji() : list ? "Hələ paylaşılmış müəllim simulyatoru yoxdur." : "Müəllim simulyatorlarını yükləmək alınmadı.";
+      return;
+    }
+    list.forEach(function (t) {
+      var f = FENNLER[t.fenn] || { ad: t.fenn, ikon: "", reng: "var(--esas)" };
+      var a = el("article", { class: "sim-kart" });
+      a.style.setProperty("--fc", f.reng);
+      a.appendChild(el("div", { class: "ust" }, [el("span", { class: "ikon", "aria-hidden": "true", text: t.ikon }), el("span", { class: "sade-nisan", text: "🧑‍🏫 Müəllimdən" })]));
+      var ic = el("div", { class: "ic" });
+      ic.appendChild(el("h3", null, [el("a", { href: "tsim.html?id=" + t.id, text: t.ad })]));
+      ic.appendChild(el("p", { text: t.qisa }));
+      ic.appendChild(el("div", { class: "etiketler" }, [
+        el("span", { class: "etiket fenn", text: f.ikon + " " + f.ad }),
+        el("span", { class: "etiket boz", text: "🎓 " + ((SEVIYYELER[t.seviyye] || {}).ad || "") }),
+        el("span", { class: "etiket boz", text: (Array.isArray(t.addimlar) ? t.addimlar.length : 0) + " addım" })
+      ]));
+      a.appendChild(ic);
+      seb.appendChild(a);
+    });
+  }
+
+  // ---- "Haradan başlamalı?" düymələri ----
+  // 1: axtarışa keçir; 2 və 3: ən çox açılan (baza yoxdursa, təsadüfi) simulyatoru və onun testini açır
+  function baslaQur() {
+    var list = SIMULYATORLAR.slice();
+    var s = bazaVar ? list.sort(function (a, b) { return (baxislar[b.id] || 0) - (baxislar[a.id] || 0); })[0] : list[Math.floor(Math.random() * list.length)];
+    document.getElementById("addim-sina").href = "sim.html?id=" + s.id;
+    document.getElementById("addim-sina-ad").textContent = s.ikon + " " + s.ad + " →";
+    document.getElementById("addim-test").href = "sim.html?id=" + s.id + "#test";
+  }
+  document.getElementById("addim-tap").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.getElementById("simulyatorlar").scrollIntoView({ behavior: ELC.sakitmi() ? "auto" : "smooth" });
+    setTimeout(function () { inp.focus({ preventScroll: true }); }, ELC.sakitmi() ? 0 : 400);
+  });
+  baslaQur();
+
+  filtrleriQur(); cek(); bazaYukle().then(baslaQur); muellimSimleri();
   if (location.hash === "#simulyatorlar" && (v.fenn || v.q)) setTimeout(function () { document.getElementById("simulyatorlar").scrollIntoView(); }, 50);
 })();

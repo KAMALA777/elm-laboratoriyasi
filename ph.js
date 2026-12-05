@@ -136,7 +136,8 @@ SIM_MODUL.ph = function (api) {
     var ip = document.createElement("p"); ip.style.margin = "0"; ip.style.color = "var(--zeif)";
     ip.textContent = "Maddəni barmağınla stəkana sürüşdürə və ya düyməyə basa bilərsən.";
     b.appendChild(ip);
-    // Sürüşdürmə (pointer hadisələri)
+    // Sürüşdürmə (pointer hadisələri). Bu kətanda barmaq səhifəni sürüşdürməsin, maddəni sürükləsin.
+    k.cv.classList.add("surukle");
     k.cv.addEventListener("pointerdown", function (e) {
       var n = k.noqte(e);
       sadeMaddeler.forEach(function (id, j) { var c = sadeYer(j); if (Math.abs(n.x - c.x) < 44 && Math.abs(n.y - c.y) < 44) surukle = { id: id, x: n.x, y: n.y }; });
@@ -153,10 +154,10 @@ SIM_MODUL.ph = function (api) {
     sm = api.secim(b, "Maddə", Object.keys(MADDELER).map(function (id) { return [id, MADDELER[id].ikon + " " + MADDELER[id].ad]; }), madde, function (v) { tok(v); });
     var q2 = api.dugmeQrup(b);
     api.dugme(q2, "💧 Su əlavə et (+100 mL)", "", function () {
-      if (hecm >= MAX) { toast("Stəkan doludur. “Sıfırla” ilə boşalt."); return; }
+      if (hecm >= MAX) { toast("Stəkan doludur. “Stəkanı təzələ” düyməsini bas."); return; }
       hecm += 100; tokme = { reng: "#9fd3ff", t: 0.5 }; tesvir();
     });
-    api.dugme(q2, "🫗 Sıfırla", "ikinci", function () { tok(madde); });
+    api.dugme(q2, "🫗 Stəkanı təzələ", "ikinci", function () { tok(madde); });
     var cd = api.blok("Maddələr cədvəli");
     var t = document.createElement("table"); t.className = "sim-cedvel";
     t.innerHTML = "<caption class='gizli'>Maddələrin pH qiymətləri</caption><thead><tr><th scope='col'>Maddə</th><th scope='col'>pH</th><th scope='col'>Mühit</th></tr></thead>";

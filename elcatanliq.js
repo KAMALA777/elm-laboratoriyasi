@@ -2,7 +2,7 @@
 // Ayarlar brauzerdə (localStorage) saxlanılır, istifadəçi daxil olubsa, bazaya da yazılır.
 (function () {
   var ACAR = "elm_ayarlar";
-  var STANDART = { font_scale: 100, high_contrast: false, dark_mode: null, dyslexia_font: false, simple_mode: false, calm_mode: false, tts_enabled: false, beledci: false };
+  var STANDART = { font_scale: 100, high_contrast: false, dark_mode: null, dyslexia_font: false, simple_mode: false, calm_mode: false, tts_enabled: false, beledci: false, tts_dil: "az" };
   var ayar = Object.assign({}, STANDART);
   try { Object.assign(ayar, JSON.parse(localStorage.getItem(ACAR) || "{}")); } catch (e) {}
 
@@ -39,18 +39,38 @@
     }
   }
 
+  // Bir neçə ayarı birdən dəyişir (məs. inklüziv bölmədəki "Bu ayarları aç" düyməsi): {font_scale: 150, high_contrast: true}
+  function toplu(deyisiklik) {
+    Object.keys(deyisiklik).forEach(function (k) { ayar[k] = deyisiklik[k]; });
+    var acarlar = Object.keys(deyisiklik);
+    deyis(acarlar[0], deyisiklik[acarlar[0]]); // yaddaşa yazır, tətbiq edir, bazaya göndərir
+    document.dispatchEvent(new CustomEvent("elm:ayar", { detail: { acar: "hamisi" } }));
+  }
+
   // ---- Səsli oxuma (Web Speech API) ----
   var sesler = [];
   var trXeberdarliq = false;
   function sesleriYukle() { if (window.speechSynthesis) sesler = speechSynthesis.getVoices(); }
   if (window.speechSynthesis) { sesleriYukle(); speechSynthesis.onvoiceschanged = sesleriYukle; }
 
+  // Səsli oxuma dili: az (Azərbaycan), en (ingilis), ru (rus)
+  var DILLER = { az: ["az", "Azərbaycan dili", "az-AZ"], en: ["en", "English", "en-US"], ru: ["ru", "Русский", "ru-RU"] };
+  function dil() { return DILLER[ayar.tts_dil] ? ayar.tts_dil : "az"; }
   function sesSec() {
-    var az = sesler.find(function (v) { return /^az/i.test(v.lang); });
-    if (az) return az;
+    var d = dil();
+    var s = sesler.find(function (v) { return v.lang.toLowerCase().indexOf(d) === 0; });
+    if (s) return s;
+    if (d !== "az") { if (!trXeberdarliq) { trXeberdarliq = true; window.toast && toast("Cihazda " + DILLER[d][1] + " səsi tapılmadı. Cihazın dil ayarlarından səs əlavə edin."); } return null; }
     var tr = sesler.find(function (v) { return /^tr/i.test(v.lang); });
     if (tr && !trXeberdarliq) { trXeberdarliq = true; window.toast && toast("Cihazda Azərbaycan səsi tapılmadı, türk səsi istifadə olunur."); }
     return tr || null;
+  }
+  // İngilis və rus dilində oxuyanda mətnin tərcüməsi (varsa) oxunur: window.TERCUME["az mətn"] = { en: "...", ru: "..." }
+  function tercume(metn) {
+    var d = dil();
+    if (d === "az" || !window.TERCUME) return metn;
+    var t = TERCUME[metn];
+    return t && t[d] ? t[d] : metn;
   }
 
   var oxuyanDugme = null;
@@ -61,9 +81,9 @@
     if (oxuyanDugme) oxuyanDugme.classList.remove("oxuyur");
     oxuyanDugme = null;
     if (eyni || !metn) return; // ikinci basış dayandırır
-    var u = new SpeechSynthesisUtterance(metn);
+    var u = new SpeechSynthesisUtterance(tercume(metn));
     var s = sesSec();
-    if (s) { u.voice = s; u.lang = s.lang; } else u.lang = "az-AZ";
+    if (s) { u.voice = s; u.lang = s.lang; } else u.lang = DILLER[dil()][2];
     u.rate = 0.95;
     if (dugme) { dugme.classList.add("oxuyur"); oxuyanDugme = dugme; }
     u.onend = u.onerror = function () { if (dugme) dugme.classList.remove("oxuyur"); if (oxuyanDugme === dugme) oxuyanDugme = null; };
@@ -129,6 +149,18 @@
     });
     s.appendChild(sg); panel.appendChild(s);
 
+    // Səsli oxuma dili
+    var ds = document.createElement("div"); ds.className = "elc-setir";
+    ds.innerHTML = "<div><b>🗣️ Səsli oxuma dili</b><small>Azərbaycan, ingilis və ya rus dili</small></div>";
+    var dg = document.createElement("div"); dg.className = "srift-secim"; dg.setAttribute("role", "group"); dg.setAttribute("aria-label", "Səsli oxuma dili");
+    [["az", "AZ"], ["en", "EN"], ["ru", "RU"]].forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn ikinci kicik"; b.textContent = x[1];
+      b.dataset.dil = x[0]; b.setAttribute("aria-label", DILLER[x[0]][1]);
+      b.addEventListener("click", function () { trXeberdarliq = false; deyis("tts_dil", x[0]); if (!ayar.tts_enabled) deyis("tts_enabled", true); oxu({ az: "Səsli oxuma Azərbaycan dilindədir.", en: "Read aloud is now in English.", ru: "Озвучивание теперь на русском языке." }[x[0]], null); });
+      dg.appendChild(b);
+    });
+    ds.appendChild(dg); panel.appendChild(ds);
+
     SETIRLER.forEach(function (r) {
       var d = document.createElement("div"); d.className = "elc-setir";
       var m = document.createElement("div");
@@ -171,6 +203,7 @@
 
   function panelYenile() {
     if (!panel) return;
+    panel.querySelectorAll("[data-dil]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.dil === dil() ? "true" : "false"); });
     panel.querySelectorAll("[data-srift]").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.srift === ayar.font_scale ? "true" : "false"); });
     panel.querySelectorAll(".acar").forEach(function (a) {
       var k = a.dataset.acar;
@@ -198,8 +231,10 @@
   window.ELC = {
     ayar: function () { return ayar; },
     deyis: deyis,
+    toplu: toplu,
     oxu: oxu,
     oxuTara: oxuTara,
+    dil: dil,
     sakitmi: function () { return !!ayar.calm_mode || !!(cihazSakit && cihazSakit.matches); },
     qur: function () { panelQur(); oxuTara(); },
     panelAc: function () { panelAc(); },
