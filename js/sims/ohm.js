@@ -1,4 +1,4 @@
-// Bu fayl "Elektrik dövrəsi və Ohm qanunu" simulyatorudur: gərginlik və müqavimət dəyişdikcə cərəyan (I = U / R), lampanın parlaqlığı və elektronların sürəti dəyişir.
+// Bu fayl "Elektrik dövrəsi və Om qanunu" simulyatorudur: gərginlik və müqavimət dəyişdikcə cərəyan (I = U / R), lampanın parlaqlığı və elektronların sürəti dəyişir.
 SIM_MODUL.ohm = function (api) {
   var W = 640, H = 400;
   var k = api.katan(W, H, "Elektrik dövrəsi: batareya, lampa, rezistor və naqillər");

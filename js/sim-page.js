@@ -135,33 +135,65 @@
   sol2.appendChild(ol);
   melumat.appendChild(sol2);
 
+  // ---- Mini-test: hər dəfə sual bankından fərqli suallar, variantların yeri də qarışdırılır ----
+  var SUAL_SAYI = 5;
+  var hovuz = sim.test.concat((window.SUAL_BANKI && SUAL_BANKI[sim.id]) || []);
+  var sonAcar = "elm_son_suallar_" + sim.id;
+  function qarisdir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function suallariSec() {
+    var evvelki = []; try { evvelki = JSON.parse(localStorage.getItem(sonAcar) || "[]"); } catch (e) {}
+    var n = Math.min(SUAL_SAYI, hovuz.length);
+    var indeksler = hovuz.map(function (_, i) { return i; });
+    // Əvvəlki dəfə çıxmayan suallara üstünlük verilir, sonra qalanları
+    var yeni = qarisdir(indeksler.filter(function (i) { return evvelki.indexOf(i) < 0; }));
+    var kohne = qarisdir(indeksler.filter(function (i) { return evvelki.indexOf(i) >= 0; }));
+    var secilen = yeni.concat(kohne).slice(0, n);
+    localStorage.setItem(sonAcar, JSON.stringify(secilen));
+    return secilen.map(function (i) {
+      var q = hovuz[i];
+      var sira = qarisdir(q.v.map(function (_, j) { return j; }));
+      return { s: q.s, i: q.i, v: sira.map(function (j) { return q.v[j]; }), d: sira.indexOf(q.d) };
+    });
+  }
+  var suallar = [];
+
   var testBlok = el("section", { class: "blok", id: "test", "aria-labelledby": "test-bas" });
   testBlok.appendChild(el("h2", { id: "test-bas", text: "✅ Mini-test: özünü yoxla" }));
-  testBlok.appendChild(el("p", { style: "color:var(--zeif)", text: "3 sualın hamısına cavab ver, sonra “Yoxla” düyməsini bas." }));
+  var testIzah = el("p", { style: "color:var(--zeif)" });
+  testBlok.appendChild(testIzah);
   var form = el("form", { novalidate: true });
-  sim.test.forEach(function (q, i) {
-    var fs = el("fieldset", { class: "test-sual" });
-    fs.appendChild(el("legend", { "data-oxu": "", text: (i + 1) + ". " + q.s }));
-    q.v.forEach(function (v, j) {
-      var inp = el("input", { type: "radio", name: "q" + i, value: j });
-      fs.appendChild(el("label", null, [inp, el("span", { text: v })]));
+  var sualYeri = el("div");
+  form.appendChild(sualYeri);
+  function testQur() {
+    suallar = suallariSec();
+    sualYeri.textContent = "";
+    testIzah.textContent = suallar.length + " sualın hamısına cavab ver, sonra “Yoxla” düyməsini bas. Hər dəfə " + hovuz.length + " suallıq bankdan fərqli suallar çıxır.";
+    suallar.forEach(function (q, i) {
+      var fs = el("fieldset", { class: "test-sual" });
+      fs.appendChild(el("legend", { "data-oxu": "", text: (i + 1) + ". " + q.s }));
+      q.v.forEach(function (v, j) {
+        var inp = el("input", { type: "radio", name: "q" + i, value: j });
+        fs.appendChild(el("label", null, [inp, el("span", { text: v })]));
+      });
+      fs.appendChild(el("p", { class: "izah", hidden: true, role: "status" }));
+      sualYeri.appendChild(fs);
     });
-    fs.appendChild(el("p", { class: "izah", hidden: true, role: "status" }));
-    form.appendChild(fs);
-  });
+    ELC.oxuTara(sualYeri);
+  }
   var testNetice = el("p", { class: "test-netice", role: "status", "aria-live": "polite" });
   var testQrup = el("div", { class: "dugme-qrup" });
   var yoxla = el("button", { type: "submit", class: "btn", text: "Yoxla" });
-  var yeniden = el("button", { type: "button", class: "btn ikinci", hidden: true, text: "↺ Yenidən həll et" });
+  var yeniden = el("button", { type: "button", class: "btn ikinci", hidden: true, text: "↺ Yeni suallarla yenidən həll et" });
   testQrup.appendChild(yoxla); testQrup.appendChild(yeniden);
   form.appendChild(testNetice); form.appendChild(testQrup);
   testBlok.appendChild(form);
   melumat.appendChild(testBlok);
   kont.appendChild(melumat);
+  testQur();
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    var fs = form.querySelectorAll("fieldset"), cavab = [], eksik = null;
+    var fs = sualYeri.querySelectorAll("fieldset"), cavab = [], eksik = null;
     fs.forEach(function (f, i) {
       var s = f.querySelector("input:checked");
       f.classList.toggle("eksik", !s);
@@ -169,34 +201,35 @@
       cavab.push(s ? +s.value : null);
     });
     if (eksik != null) {
-      testNetice.textContent = "Zəhmət olmasa, 3 sualın hamısına cavab ver.";
+      testNetice.textContent = "Zəhmət olmasa, " + suallar.length + " sualın hamısına cavab ver.";
       fs[eksik].querySelector("input").focus();
       return;
     }
-    var bal = 0;
-    sim.test.forEach(function (q, i) {
+    var bal = 0, cem = suallar.length;
+    suallar.forEach(function (q, i) {
       var duz = cavab[i] === q.d; if (duz) bal++;
       fs[i].classList.remove("eksik"); fs[i].classList.add(duz ? "duz" : "sehv");
       var iz = fs[i].querySelector(".izah"); iz.hidden = false;
       iz.textContent = (duz ? "✔ Düzdür. " : "✘ Səhvdir. Düzgün cavab: " + q.v[q.d] + ". ") + q.i;
       fs[i].querySelectorAll("input").forEach(function (x) { x.disabled = true; });
     });
-    var mesaj = bal === 3 ? "🏆 Əla! 3 / 3" : bal === 2 ? "👍 Yaxşı! 2 / 3" : "💪 " + bal + " / 3. Simulyatorda yenidən sına və testi təkrarla.";
+    var faiz = bal / cem;
+    var mesaj = bal === cem ? "🏆 Əla! " + bal + " / " + cem : faiz >= 0.6 ? "👍 Yaxşı! " + bal + " / " + cem : "💪 " + bal + " / " + cem + ". Simulyatorda yenidən sına və testi yeni suallarla təkrarla.";
     testNetice.textContent = mesaj;
     yoxla.hidden = true; yeniden.hidden = false;
     if (DB.cari()) {
-      var ok = await DB.neticeYaz(sim.id, bal, 3);
+      var ok = await DB.neticeYaz(sim.id, bal, cem);
       toast(ok ? "Nəticə saxlanıldı." : "Nəticəni saxlamaq alınmadı.", ok ? "ugur" : "xeta");
     } else if (DB.hazir) {
       testNetice.appendChild(el("small", { style: "display:block;font-weight:500;color:var(--zeif)", text: "Nəticəni saxlamaq üçün Google ilə daxil olun." }));
     }
   });
   yeniden.addEventListener("click", function () {
-    form.reset();
-    form.querySelectorAll("fieldset").forEach(function (f) { f.classList.remove("duz", "sehv", "eksik"); f.querySelector(".izah").hidden = true; f.querySelectorAll("input").forEach(function (x) { x.disabled = false; }); });
+    testQur();
     testNetice.textContent = ""; yoxla.hidden = false; yeniden.hidden = true;
-    form.querySelector("input").focus();
+    sualYeri.querySelector("input").focus();
   });
+  if (location.hash === "#test") setTimeout(function () { testBlok.scrollIntoView(); }, 300);
 
   // ---- Alətlər ----
   sadeBtn.addEventListener("click", function () {

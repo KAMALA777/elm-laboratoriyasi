@@ -178,6 +178,14 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--esas); curs
 #giris-yeri { display: flex; align-items: center; }
 .hesab-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--metn); font-weight: 600; min-height: 44px; padding: 0 10px 0 4px; border-radius: 999px; border: 2px solid var(--xett); }
 .hesab-link img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.rol-nisan { display: inline-flex !important; align-items: center; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--esas-acik); color: var(--esas); white-space: nowrap; }
+.rol-nisan[hidden] { display: none !important; }
+.rol-nisan.rol-admin { background: #FFE8CC; color: #A3420B; }
+.rol-nisan.rol-muellim { background: #E5DBFF; color: #5F3DC4; }
+.rol-nisan.rol-sagird { background: #D3F9D8; color: #1E6B30; }
+.rol-nisan.rol-valideyn { background: #FFF3BF; color: #7A5B00; }
+.rol-nisan.rol-yox { background: var(--fon); color: var(--zeif); }
+html.kontrast .rol-nisan { background: #ffe14d !important; color: #000 !important; }
 .hesab-link .bas-herf { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--esas); color: #fff; font-weight: 800; }
 
 @media (max-width: 900px) {
@@ -234,6 +242,14 @@ html.kontrast .hero h1 span { color: #ffe14d; background: none; }
 .addim { display: flex; gap: 14px; align-items: flex-start; background: var(--kart); border: 1px solid var(--xett); border-radius: var(--radius); padding: 16px; box-shadow: var(--kolge); }
 .addim .nom { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--esas), var(--riyaziyyat)); }
 html.kontrast .addim .nom { background: #ffe14d; color: #000; }
+a.addim { text-decoration: none; color: var(--metn); height: 100%; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+a.addim:hover, a.addim:focus-visible { border-color: var(--esas); transform: translateY(-2px); box-shadow: var(--kolge-boyuk); }
+html.sakit a.addim { transition: none; }
+.addim .addim-ox { display: block; margin-top: 8px; font-style: normal; font-weight: 700; color: var(--esas); font-size: .93rem; }
+.addimlar > li { display: flex; }
+.addimlar > li > a { flex: 1; }
+.kim-ucun a { font-size: .9rem; background: var(--kart); border: 1px solid var(--xett); border-radius: 999px; padding: 5px 12px; color: var(--zeif); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.kim-ucun a:hover, .kim-ucun a:focus-visible { border-color: var(--esas); color: var(--esas); }
 .addim b { display: block; }
 .addim span { color: var(--zeif); font-size: .93rem; }
 @media (max-width: 760px) { .addimlar { grid-template-columns: 1fr; } }
@@ -588,3 +604,16 @@ html.qaranliq .btn-google, html.qaranliq .btn-google:hover { color: #1f1f1f; }
 }
 @media (max-width: 1100px) { html.srift-150 .btn-google span, html.srift-125 .btn-google span { display: none; } }
 html.kontrast .btn-google { background: #fff !important; color: #000 !important; }
+
+/* Loqopedik və psixoloji testlər (nitq.html) */
+.sulte { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 460px; margin-top: 12px; }
+.sulte-x { aspect-ratio: 1; min-height: 52px; font: inherit; font-size: clamp(1.1rem, 4vw, 1.6rem); font-weight: 800; border-radius: 12px; border: 2px solid var(--xett); background: var(--kart); color: var(--metn); cursor: pointer; }
+.sulte-x:hover { border-color: var(--esas); }
+.sulte-x.tapildi { background: color-mix(in srgb, var(--ugur) 18%, var(--kart)); border-color: var(--ugur); color: var(--zeif); }
+.sulte-x.sehv, .yaddas-x.sehv { border-color: var(--xeta); background: color-mix(in srgb, var(--xeta) 14%, var(--kart)); }
+.yaddas-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; max-width: 560px; }
+.yaddas-x { display: grid; place-items: center; aspect-ratio: 1; font-size: 2.4rem; border-radius: 14px; border: 2px solid var(--xett); background: var(--kart); color: var(--metn); font-family: inherit; }
+button.yaddas-x { cursor: pointer; }
+.yaddas-x[aria-pressed="true"] { border-color: var(--esas); background: var(--esas-acik); }
+.yaddas-x.tapildi { border-color: var(--ugur); background: color-mix(in srgb, var(--ugur) 18%, var(--kart)); }
+.yaddas-x.unudulub { border-color: #E8A400; background: color-mix(in srgb, #E8A400 18%, var(--kart)); }

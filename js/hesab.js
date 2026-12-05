@@ -50,7 +50,7 @@
     ROLLAR.forEach(function (r) {
       var b = el("button", { type: "button", class: "btn ikinci kicik", "aria-pressed": p.role === r[0] ? "true" : "false", text: r[1], onclick: async function () {
         var ok = await DB.profilYenile({ role: r[0] });
-        if (ok) { p.role = r[0]; rq.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); toast("Rol yadda saxlandı.", "ugur"); goster(user); }
+        if (ok) { p.role = r[0]; rq.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); toast("Rol yadda saxlandı.", "ugur"); document.dispatchEvent(new Event("elm:rol")); goster(user); }
         else toast("Saxlamaq alınmadı.", "xeta");
       } });
       rq.appendChild(b);
@@ -134,7 +134,7 @@
       var st = el("div", { class: "stat-kartlar", style: "margin-bottom:14px" }, [
         el("div", { class: "blok" }, [el("b", { text: String(nets.length) }), "həll edilmiş test"]),
         el("div", { class: "blok" }, [el("b", { text: orta + "%" }), "orta nəticə"]),
-        el("div", { class: "blok" }, [el("b", { text: String(nets.filter(function (n) { return n.score === n.total; }).length) }), "tam bal (3 / 3)"])
+        el("div", { class: "blok" }, [el("b", { text: String(nets.filter(function (n) { return n.score === n.total; }).length) }), "tam bal"])
       ]);
       nb.appendChild(st);
       var tw = el("div", { class: "cedvel-sarici" });

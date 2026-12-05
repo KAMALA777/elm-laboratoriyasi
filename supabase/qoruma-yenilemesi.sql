@@ -13,7 +13,7 @@ as $$
 declare v bigint;
 begin
   if p_sim_id is null or p_sim_id not in
-     ('ohm', 'atis', 'ph', 'bitki', 'qics', 'ekosistem', 'kesrler', 'fesiller', 'robot') then
+     ('ohm', 'atis', 'ph', 'bitki', 'qics', 'ekosistem', 'kesrler', 'fesiller', 'robot', 'sulfat', 'qicsyol') then
     raise exception 'yanlış sim_id';
   end if;
   insert into public.sim_views (sim_id, views) values (p_sim_id, 1)
@@ -28,7 +28,7 @@ grant execute on function public.increment_view(text) to anon, authenticated;
 
 -- Əvvəl yaranmış uydurma sətirləri silirik (əsl simulyatorların sayğacına toxunulmur)
 delete from public.sim_views
-where sim_id not in ('ohm', 'atis', 'ph', 'bitki', 'qics', 'ekosistem', 'kesrler', 'fesiller', 'robot');
+where sim_id not in ('ohm', 'atis', 'ph', 'bitki', 'qics', 'ekosistem', 'kesrler', 'fesiller', 'robot', 'sulfat', 'qicsyol');
 
 -- 2) Test balı 0 ilə cəm arasında olmalıdır, cəm isə ən çox 20 sual.
 --    Əvvəl bal cəmdən böyük yazıla bilirdi (məs. 99 / 3) və admin səhifəsində orta bal 100%-i keçirdi.

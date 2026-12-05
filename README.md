@@ -1,6 +1,7 @@
 # Elm Laboratoriyası
 
-Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 6 fənn, 9 simulyator, əlçatanlıq paneli, Google ilə giriş.
+Azərbaycan dilində pulsuz, inklüziv interaktiv virtual laboratoriya: 6 fənn, 11 simulyator, əlçatanlıq paneli, Google ilə giriş.
+Hazırlayan: **AiLab** komandası (Vəliyeva Kəmalə, Ləman Səmadzadə, Aytəkin Məhərrəmli).
 Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Google girişi, Realtime), Vercel (yayım).
 
 ## Fayllar
@@ -9,7 +10,10 @@ Texnologiya: HTML + CSS + vanilla JavaScript (build yoxdur), Supabase (baza, Goo
 |---|---|
 | `index.html` + `js/home.js` | Ana səhifə: məqsəd, 3 addım, axtarış, filtrlər, sıralama, canlı “Ən çox açılanlar” |
 | `sim.html` + `js/sim-page.js` | Simulyator səhifəsi: sadə rejim, seçilmişlər, şəkil, link, tam ekran, bələdçi, tapşırıqlar, mini-test |
-| `js/sims/*.js` | 9 simulyator: ohm, atis, ph, bitki, qics, ekosistem, kesrler, fesiller, robot |
+| `js/sims/*.js` | 11 simulyator: ohm, atis, ph, bitki, qics, qicsyol, ekosistem, kesrler, fesiller, robot, sulfat |
+| `js/sual-banki.js` | Mini-testlər üçün əlavə sual bankı: test hər dəfə fərqli 5 sual seçir |
+| `js/tercume.js` | Səsli oxuma üçün ingilis və rus tərcümələri |
+| `nitq.html` + `js/nitq.js` | Loqopedik və psixoloji testlər, nitq simulyatorları |
 | `js/sim-kit.js` | Simulyatorlar üçün ortaq alətlər (kətan, sürgü, düymə, sözlü təsvir) |
 | `js/data.js` | Bütün məzmun: fənlər, simulyatorların mətnləri, tapşırıqlar, test sualları, inklüziv bələdçi |
 | `js/elcatanliq.js` | Əlçatanlıq paneli: şrift, kontrast, qaranlıq rejim, disleksiya, sadə rejim, bələdçi, sakit rejim, səsli oxuma |

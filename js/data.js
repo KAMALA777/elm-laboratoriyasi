@@ -24,7 +24,7 @@ window.SEVIYYELER = {
 window.SIMULYATORLAR = [
   {
     id: "ohm",
-    ad: "Elektrik dövrəsi və Ohm qanunu",
+    ad: "Elektrik dövrəsi və Om qanunu",
     fenn: "fizika",
     seviyye: ["orta"],
     sinif: "8-ci sinif",
@@ -327,6 +327,75 @@ window.SIMULYATORLAR = [
       "Səhv olanda “xətanı tap” oyunu edin: hansı addım səhvdir?",
       "“Təkrarla” ilə proqramı qısaldın və mini-testi həll edin."
     ]
+  },
+  {
+    id: "sulfat",
+    ad: "Sulfat turşusunun reaksiyaları",
+    fenn: "kimya",
+    seviyye: ["orta", "yuxari"],
+    sinif: "8–11-ci sinif",
+    ikon: "⚗️",
+    qisa: "Maddəni özün seç və sulfat turşusuna at: qaz, çöküntü, rəng dəyişməsi, istilik, yoxsa heç nə?",
+    acar: ["sulfat", "turşu", "H2SO4", "reaksiya", "metal", "sink", "maqnezium", "dəmir", "mis", "alüminium", "hidrogen", "çöküntü", "barium", "soda", "şəkər", "neytrallaşma", "passivləşmə", "kimya"],
+    meqsed: "Sulfat turşusunun metallar, əsasi oksid, qələvi və duzlarla reaksiyalarını müqayisə etmək, seyreltilmiş və qatı turşunun fərqini görmək.",
+    tapsiriq: [
+      "Sink, maqnezium və dəmiri seyreltilmiş turşuya at. Hansında qaz daha sürətlə ayrılır? Metalları fəallığına görə düz.",
+      "Misi əvvəl seyreltilmiş, sonra qatı turşuya at. Nəticələr niyə fərqlidir? Hər iki tənliyi dəftərə yaz.",
+      "BaCl₂, CuO və sodanı sına. Hansı reaksiyada çöküntü, hansında qaz, hansında rəng dəyişməsi oldu? Qazı “yanan çöp”lə yoxla."
+    ],
+    test: [
+      { s: "Sulfat turşusu ilə reaksiyada hidrogen ayırmayan metal hansıdır?", v: ["Sink", "Maqnezium", "Mis", "Dəmir"], d: 2, i: "Mis fəallıq sırasında hidrogendən sonradır, seyreltilmiş turşudan hidrogeni sıxışdırmır." },
+      { s: "H₂SO₄ + BaCl₂ reaksiyasında hansı çöküntü alınır?", v: ["BaSO₄ (ağ)", "CuSO₄ (göy)", "AgCl (ağ)", "Fe(OH)₃ (qonur)"], d: 0, i: "Barium sulfat suda həll olmur, ağ çöküntü verir." },
+      { s: "Qatı sulfat turşusu şəkərlə reaksiyada özünü necə göstərir?", v: ["Qələvi kimi", "Su çəkici kimi", "İndikator kimi", "Heç reaksiya getmir"], d: 1, i: "Qatı H₂SO₄ şəkərdən suyu çəkir, geriyə kömür (karbon) qalır." }
+    ],
+    sade: "Maddəni turşuya at və bax: qabarcıq çıxır, rəng dəyişir, ağ çöküntü yaranır, yoxsa heç nə olmur?",
+    ipucu: [
+      { k: 0, t: "Siyahıdan maddəni seç, məsələn sink." },
+      { k: 1, t: "Turşunun qatılığını seç: əvvəl seyreltilmiş." },
+      { k: 2, t: "“Turşuya əlavə et” düyməsini bas və stəkana bax." },
+      { k: 3, t: "Qaz ayrılırsa, “Qazı yoxla” düyməsi ilə onu tanı." }
+    ],
+    addimlar: [
+      "Dərsdən əvvəl metalların fəallıq sırasını lövhəyə yazın.",
+      "Şagirdlər fərziyyə yürütsün: sink, mis və maqnezium turşuda necə davranacaq?",
+      "Simulyatorda hər maddəni seyreltilmiş turşuda sınayın, müşahidə cədvəlini doldurun.",
+      "Sonra mis, dəmir və şəkəri qatı turşuda sınayın, fərqi müzakirə edin.",
+      "Təhlükəsizlik qaydasını təkrarlayın: “turşunu suya tök” və mini-testi həll edin."
+    ]
+  },
+  {
+    id: "qicsyol",
+    ad: "QİÇS: HİV necə keçir, necə keçmir?",
+    fenn: "biologiya",
+    seviyye: ["orta", "yuxari"],
+    sinif: "8–11-ci sinif",
+    ikon: "🎗️",
+    qisa: "Gündəlik vəziyyətləri iki qutuya ayır: HİV keçmir, yoxsa keçə bilər? Qorunma yollarını öyrən.",
+    acar: ["qiçs", "hiv", "virus", "immunitet", "yoluxma", "qorunma", "qan", "iynə", "sağlamlıq", "biologiya", "ayrı-seçkilik"],
+    meqsed: "HİV-in hansı yollarla keçdiyini və keçmədiyini ayırd etmək, qorunma yollarını bilmək və HİV-lə yaşayan insanlara qarşı ayrı-seçkiliyin əsassız olduğunu anlamaq.",
+    tapsiriq: [
+      "Bütün vəziyyətləri qutulara ayır. Neçə düz cavab verdin?",
+      "“Keçə bilər” qutusundakı vəziyyətlərin ortaq cəhəti nədir? Bir cümlə ilə yaz.",
+      "Hər riskli vəziyyət üçün bir qorunma yolu yaz və sinif yoldaşınla müqayisə et."
+    ],
+    test: [
+      { s: "HİV hansı bədən mayesi ilə keçə bilər?", v: ["Göz yaşı", "Tər", "Qan", "Tüpürcək"], d: 2, i: "HİV qan, cinsi əlaqə zamanı mayelər və ana südü ilə keçə bilər. Göz yaşı, tər, tüpürcək keçirmir." },
+      { s: "Hansı davranış HİV-dən qoruyur?", v: ["Şəxsi ülgüc və birdəfəlik iynə", "Ortaq iynə", "Ortaq ülgüc", "Yoxlanmamış qan"], d: 0, i: "Qanla təmasda olan alətlər şəxsi və ya steril olmalıdır." },
+      { s: "Sinifdə HİV-lə yaşayan şagird var. Düzgün davranış hansıdır?", v: ["Onu ayrı oturtmaq", "Hamı ilə eyni, hörmətlə davranmaq", "Onunla danışmamaq", "Məktəbdən çıxarmaq"], d: 1, i: "Gündəlik təmas təhlükəsizdir. Ayrı-seçkilik həm yanlış, həm də qanuna ziddir." }
+    ],
+    sade: "Şəkilə bax və seç: HİV bu yolla keçir, yoxsa keçmir? Əl sıxmaq, qucaqlaşmaq təhlükəsizdir.",
+    ipucu: [
+      { k: 0, t: "Kartı oxu. HİV bu yolla keçmirsə, “Keçmir” düyməsini bas." },
+      { k: 1, t: "Qan və ya iynə varsa, ola bilər ki, “Keçə bilər” düzgün cavabdır." },
+      { k: 2, t: "İzahı oxu, sonra “Növbəti” düyməsini bas." }
+    ],
+    addimlar: [
+      "Mövzuya həssas yanaşın: dərsdə heç kimin sağlamlıq vəziyyəti soruşulmur.",
+      "Şagirdlərdən HİV haqqında eşitdikləri “mif”ləri anonim kağızlara yazmağı xahiş edin.",
+      "Simulyatorda vəziyyətləri birlikdə qutulara ayırın, hər izahı ucadan oxuyun.",
+      "Mifləri simulyatorun nəticələri ilə yoxlayın: hansı düz, hansı səhv idi?",
+      "“HİV və QİÇS: immun sistem” simulyatoru ilə virusun bədənə təsirini göstərin və mini-testi həll edin."
+    ]
   }
 ];
 
@@ -383,6 +452,9 @@ window.SADE_LUGET = [
   { s: "İndikator", i: "🎨", sim: "ph", t: "Mühitə görə rəngini dəyişən maddə. Turşunu və qələvini tanımağa kömək edir." },
   { s: "Fotosintez", i: "🌱", sim: "bitki", t: "Bitkinin işıqdan istifadə edərək su və karbon qazından özü üçün qida hazırlaması. Bu zaman oksigen ayrılır." },
   { s: "İmmunitet", i: "🛡️", sim: "qics", t: "Bədənin mikroblardan və viruslardan özünü qoruma bacarığı." },
+  { s: "Sulfat turşusu", i: "⚗️", sim: "sulfat", t: "Güclü turşu, formulu H₂SO₄. Metallarla reaksiyada çox vaxt hidrogen qazı ayrılır. Dəriyə toxunmamalıdır." },
+  { s: "Çöküntü", i: "🧂", sim: "sulfat", t: "Reaksiya zamanı əmələ gələn və suda həll olmayan bərk maddə. Stəkanın dibinə çökür." },
+  { s: "Yoluxma", i: "🎗️", sim: "qicsyol", t: "Xəstəlik törədicisinin bir insandan başqasına keçməsi. HİV gündəlik təmasla keçmir." },
   { s: "Virus", i: "🦠", sim: "qics", t: "Çox kiçik törədici. Yalnız canlı hüceyrənin içində çoxala bilir." },
   { s: "Populyasiya", i: "🐇", sim: "ekosistem", t: "Eyni yerdə yaşayan eyni növ canlıların hamısı, məsələn meşədəki bütün dovşanlar." },
   { s: "Yırtıcı və şikar", i: "🦊", sim: "ekosistem", t: "Yırtıcı başqa heyvanı ovlayıb yeyir (tülkü). Şikar ovlanan heyvandır (dovşan)." },
@@ -399,6 +471,6 @@ window.VIZUAL_PLAN = [
   { i: "👀", t: "Ekrana baxıram, nə olduğunu deyirəm" },
   { i: "👆", t: "Bir düyməni basıram və ya sürgünü çəkirəm" },
   { i: "✅", t: "Tapşırığı bitirib qutucuğu işarələyirəm" },
-  { i: "📝", t: "3 sualı cavablandırıram" },
+  { i: "📝", t: "Test suallarını cavablandırıram" },
   { i: "🎉", t: "Fasilə! Bacardım" }
 ];

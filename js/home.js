@@ -183,6 +183,22 @@
     });
   }
 
-  filtrleriQur(); cek(); bazaYukle(); muellimSimleri();
+  // ---- "Haradan başlamalı?" düymələri ----
+  // 1: axtarışa keçir; 2 və 3: ən çox açılan (baza yoxdursa, təsadüfi) simulyatoru və onun testini açır
+  function baslaQur() {
+    var list = SIMULYATORLAR.slice();
+    var s = bazaVar ? list.sort(function (a, b) { return (baxislar[b.id] || 0) - (baxislar[a.id] || 0); })[0] : list[Math.floor(Math.random() * list.length)];
+    document.getElementById("addim-sina").href = "sim.html?id=" + s.id;
+    document.getElementById("addim-sina-ad").textContent = s.ikon + " " + s.ad + " →";
+    document.getElementById("addim-test").href = "sim.html?id=" + s.id + "#test";
+  }
+  document.getElementById("addim-tap").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.getElementById("simulyatorlar").scrollIntoView({ behavior: ELC.sakitmi() ? "auto" : "smooth" });
+    setTimeout(function () { inp.focus({ preventScroll: true }); }, ELC.sakitmi() ? 0 : 400);
+  });
+  baslaQur();
+
+  filtrleriQur(); cek(); bazaYukle().then(baslaQur); muellimSimleri();
   if (location.hash === "#simulyatorlar" && (v.fenn || v.q)) setTimeout(function () { document.getElementById("simulyatorlar").scrollIntoView(); }, 50);
 })();

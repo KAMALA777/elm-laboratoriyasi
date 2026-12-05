@@ -24,7 +24,7 @@
         <a class="btn boyuk ikinci" href="inkluziv.html">♿ İnklüziv təhsil</a>
       </div>
       <div class="kim-ucun" aria-label="Kimin üçündür">
-        <span>🎒 Şagirdlər (1–11)</span><span>🧑‍🏫 Müəllimlər</span><span>👪 Valideynlər</span><span>🤝 Xüsusi pedaqoqlar</span>
+        <a href="#simulyatorlar">🎒 Şagirdlər (1–11)</a><a href="muellim.html">🧑‍🏫 Müəllimlər</a><a href="inkluziv.html#beledci">👪 Valideynlər</a><a href="inkluziv.html#ehtiyac">🤝 Xüsusi pedaqoqlar</a>
       </div>
     </div>
     <div class="hero-sekil" aria-hidden="true">
@@ -48,10 +48,11 @@
     </div>
   </div>
   <div class="konteyner">
-    <ol class="addimlar" aria-label="Haradan başlamalı: 3 addım" style="list-style:none;padding:0">
-      <li class="addim"><span class="nom" aria-hidden="true">1</span><div><b>Mövzunu tap</b><span>Axtarışa söz yaz və ya sinfi, fənni seç.</span></div></li>
-      <li class="addim"><span class="nom" aria-hidden="true">2</span><div><b>Təcrübə apar</b><span>Sürgüləri çək, düymələri bas, nəticəni müşahidə et.</span></div></li>
-      <li class="addim"><span class="nom" aria-hidden="true">3</span><div><b>Özünü yoxla</b><span>3 suallıq mini-testi həll et. Daxil olsan, nəticən saxlanılır.</span></div></li>
+    <h2 class="gizli" id="basla-bas">Haradan başlamalı?</h2>
+    <ol class="addimlar" aria-labelledby="basla-bas" style="list-style:none;padding:0">
+      <li><a class="addim" href="#simulyatorlar" id="addim-tap"><span class="nom" aria-hidden="true">1</span><div><b>Mövzunu tap</b><span>Axtarışa söz yaz və ya sinfi, fənni seç.</span><em class="addim-ox">Axtarışa keç →</em></div></a></li>
+      <li><a class="addim" href="sim.html?id=ohm" id="addim-sina"><span class="nom" aria-hidden="true">2</span><div><b>Təcrübə apar</b><span>Sürgüləri çək, düymələri bas, nəticəni müşahidə et.</span><em class="addim-ox" id="addim-sina-ad">Simulyatoru aç →</em></div></a></li>
+      <li><a class="addim" href="sim.html?id=ohm#test" id="addim-test"><span class="nom" aria-hidden="true">3</span><div><b>Özünü yoxla</b><span>Mini-testi həll et. Hər dəfə fərqli suallar çıxır. Daxil olsan, nəticən saxlanılır.</span><em class="addim-ox">Testə keç →</em></div></a></li>
     </ol>
   </div>
 </section>
@@ -117,6 +118,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="js/db.js"></script>
 <script src="js/data.js"></script>
+<script src="js/tercume.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/home.js"></script>
 </body>

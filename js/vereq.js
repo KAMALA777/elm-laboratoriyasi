@@ -17,7 +17,9 @@
     kesrler: ["Birinci kəsr", "İşarə (>, <, =)", "İkinci kəsr"],
     fesiller: ["Ay", "Günün uzunluğu (saat)", "Fəsil"],
     robot: ["Səviyyə", "Proqramım", "Neçə blok?"],
-    qics: ["İl", "CD4 sayı", "Müalicə var / yox"]
+    qics: ["İl", "CD4 sayı", "Müalicə var / yox"],
+    sulfat: ["Maddə", "Turşu (seyr. / qatı)", "Nə müşahidə etdim?"],
+    qicsyol: ["Vəziyyət", "Keçir / keçmir", "Qorunma yolu"]
   };
 
   function vereq(s) {

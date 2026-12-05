@@ -89,7 +89,7 @@
     var k = el("div", { class: "konteyner" });
     k.appendChild(el("div", null, [
       el("b", { text: "Elm Laboratoriyası" }),
-      el("div", { text: "Pulsuz, reklamsız, inklüziv virtual laboratoriya. © " + new Date().getFullYear() })
+      el("div", { text: "Pulsuz, reklamsız, inklüziv virtual laboratoriya. © " + new Date().getFullYear() + " AiLab komandası" })
     ]));
     var nav = el("nav", { "aria-label": "Altlıq menyusu" });
     [["inkluziv.html", "İnklüziv təhsil"], ["vereq.html", "İş vərəqləri"], ["haqqimizda.html#mexfilik", "Məxfilik"], ["haqqimizda.html", "Haqqımızda"]].forEach(function (m) {
@@ -130,7 +130,10 @@
       if (md.avatar_url && /^https:\/\//.test(md.avatar_url)) a.appendChild(el("img", { src: md.avatar_url, alt: "", referrerpolicy: "no-referrer" }));
       else a.appendChild(el("span", { class: "bas-herf", "aria-hidden": "true", text: ad.charAt(0).toUpperCase() }));
       a.appendChild(el("span", { text: ad.split(" ")[0] }));
+      var rolNisan = el("span", { class: "rol-nisan", id: "rol-nisan", hidden: true });
+      a.appendChild(rolNisan);
       yer.appendChild(a);
+      rolNisaniYaz();
       if (sessionStorage.getItem("elm_giris_gozle")) {
         sessionStorage.removeItem("elm_giris_gozle");
         toast("Giriş uğurlu oldu. Xoş gəldiniz, " + ad.split(" ")[0] + "!", "ugur");
@@ -147,6 +150,27 @@
     return user;
   }
 
+  // Başlıqda istifadəçinin rolunu göstərir: Admin, Müəllim, Şagird və ya Valideyn
+  var ROLLAR = {
+    admin: ["🛡️", "Admin"], muellim: ["🧑‍🏫", "Müəllim"], sagird: ["🎒", "Şagird"], valideyn: ["👪", "Valideyn"]
+  };
+  async function rolNisaniYaz() {
+    var n = document.getElementById("rol-nisan");
+    if (!n || !DB.cari()) return;
+    var adminmi = false, p = null;
+    try { adminmi = await DB.adminmi(); } catch (e) {}
+    try { p = await DB.profil(); } catch (e) {}
+    var r = adminmi ? "admin" : p && ROLLAR[p.role] ? p.role : null;
+    n.hidden = false;
+    n.className = "rol-nisan" + (r ? " rol-" + r : " rol-yox");
+    n.textContent = r ? ROLLAR[r][0] + " " + ROLLAR[r][1] : "❔ Rol seçilməyib";
+    var a = n.parentNode;
+    a.setAttribute("title", "Hesabım · " + (r ? ROLLAR[r][1] : "rol seçilməyib"));
+    a.setAttribute("aria-label", "Hesabım. Rolunuz: " + (r ? ROLLAR[r][1] : "seçilməyib"));
+  }
+  window.rolNisaniYaz = rolNisaniYaz;
+  document.addEventListener("elm:rol", rolNisaniYaz);
+
   // İlk girişdə bir dəfə "Mən kiməm?" sualı
   async function rolSualı() {
     var user = DB.cari();
@@ -161,6 +185,7 @@
       var b = el("button", { type: "button", class: "btn ikinci", onclick: async function () {
         var ok = await DB.profilYenile({ role: r[0] });
         d.close(); d.remove();
+        rolNisaniYaz();
         toast(ok ? "Yadda saxlandı: " + r[2] : "Saxlamaq alınmadı, sonra yenidən cəhd edin.", ok ? "ugur" : "xeta");
       } }, [el("span", { "aria-hidden": "true", text: r[1] }), r[2]]);
       s.appendChild(b);
